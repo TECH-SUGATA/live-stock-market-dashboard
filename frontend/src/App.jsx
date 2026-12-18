@@ -11,6 +11,10 @@ import Portfolio from './pages/Portfolio'
 import Watchlist from './pages/Watchlist'
 import Analytics from './pages/Analytics'
 import { useStockData } from './hooks/useStockData'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute, { PublicOnlyRoute } from './components/ProtectedRoute'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
 
 function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
@@ -18,18 +22,6 @@ function AppLayout() {
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-void, #080d1e)' }}>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: {
-            background: 'rgba(8,13,30,0.97)',
-            border: '1px solid rgba(99,102,241,0.25)',
-            color: '#f1f5f9',
-            fontFamily: 'DM Sans',
-            fontSize: '13px',
-          },
-        }}
-      />
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
       <motion.div
         animate={{ paddingLeft: sidebarOpen ? '272px' : '88px' }}
@@ -60,7 +52,14 @@ function AppLayout() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppLayout />
+      <AuthProvider>
+        <Toaster position="top-right" toastOptions={{ style: { background: 'rgba(8,13,30,0.97)', border: '1px solid rgba(99,102,241,0.25)', color: '#f1f5f9', fontSize: '13px' } }} />
+        <Routes>
+          <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
+          <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
+          <Route path="/*" element={<ProtectedRoute><AppLayout /></ProtectedRoute>} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   )
 }
