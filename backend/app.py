@@ -5,9 +5,11 @@ from flask_cors import CORS
 
 from config import config
 from extensions import bcrypt, db, jwt, limiter
+from routes.alerts import alerts_bp
 from routes.auth import auth_bp
 from routes.crypto import crypto_bp
 from routes.portfolio import portfolio_bp
+from routes.push import push_bp
 from routes.stocks import stocks_bp
 from routes.watchlist import watchlist_bp
 
@@ -22,7 +24,7 @@ def create_app(env=None):
     limiter.init_app(app)
     CORS(app, origins=[app.config["FRONTEND_URL"]], supports_credentials=True)
 
-    for bp in (auth_bp, stocks_bp, crypto_bp, watchlist_bp, portfolio_bp):
+    for bp in (auth_bp, stocks_bp, crypto_bp, watchlist_bp, portfolio_bp, alerts_bp, push_bp):
         app.register_blueprint(bp)
 
     @app.get("/")
@@ -57,7 +59,21 @@ def create_app(env=None):
 
     with app.app_context():
         db.create_all()
+        _ensure_columns()
     return app
+
+
+def _ensure_columns():
+    """db.create_all() never alters existing tables, so add columns introduced later."""
+    from sqlalchemy import inspect, text
+    try:
+        cols = {c["name"] for c in inspect(db.engine).get_columns("users")}
+        if "google_uid" not in cols:
+            db.session.execute(text("ALTER TABLE users ADD COLUMN google_uid VARCHAR(128)"))
+            db.session.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_users_google_uid ON users (google_uid)"))
+            db.session.commit()
+    except Exception:  # never block startup on a best-effort migration
+        db.session.rollback()
 
 
 app = create_app()

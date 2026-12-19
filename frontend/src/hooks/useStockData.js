@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { UNIVERSE } from '../data/universe'
-import api from '../services/api'
+import toast from 'react-hot-toast'
+import api, { errorMessage } from '../services/api'
 
 const SYMBOLS = UNIVERSE.map((u) => u.symbol)
 const HISTORY_DAYS = 90
@@ -46,7 +47,7 @@ function generateChartData(base) {
 export function useStockData() {
   const [stocks, setStocks] = useState([])
   const [chartData, setChartData] = useState({})
-  const [watchlist, setWatchlist] = useState(['AAPL', 'TSLA', 'NVDA'])
+  const [watchlist, setWatchlist] = useState([])
   const [portfolio] = useState([
     { symbol: 'AAPL',  shares: 10, avgCost: 175.0 },
     { symbol: 'MSFT',  shares: 5,  avgCost: 390.0 },
@@ -108,8 +109,33 @@ export function useStockData() {
 
   const gainers = [...stocks].sort((a, b) => b.changePct - a.changePct).slice(0, 5)
   const losers  = [...stocks].sort((a, b) => a.changePct - b.changePct).slice(0, 5)
-  const addToWatchlist      = useCallback((s) => setWatchlist((p) => (p.includes(s) ? p : [...p, s])), [])
-  const removeFromWatchlist = useCallback((s) => setWatchlist((p) => p.filter((x) => x !== s)), [])
+
+  // The watchlist lives on the server (per account), so it follows the user to any device.
+  useEffect(() => {
+    let cancelled = false
+    api.get('/watchlist')
+      .then((r) => { if (!cancelled) setWatchlist(r.data.watchlist.map((w) => w.symbol)) })
+      .catch(() => { /* offline: start empty, changes still apply locally */ })
+    return () => { cancelled = true }
+  }, [])
+
+  // Optimistic updates: change the UI at once, roll back if the server refuses.
+  const addToWatchlist = useCallback((s) => {
+    setWatchlist((p) => (p.includes(s) ? p : [...p, s]))
+    api.post('/watchlist', { symbol: s }).catch((err) => {
+      if (err.response?.status === 409) return // already saved on the server
+      setWatchlist((p) => p.filter((x) => x !== s))
+      toast.error(errorMessage(err))
+    })
+  }, [])
+  const removeFromWatchlist = useCallback((s) => {
+    setWatchlist((p) => p.filter((x) => x !== s))
+    api.delete(`/watchlist/${encodeURIComponent(s)}`).catch((err) => {
+      if (err.response?.status === 404) return
+      setWatchlist((p) => (p.includes(s) ? p : [...p, s]))
+      toast.error(errorMessage(err))
+    })
+  }, [])
 
   return { stocks, chartData, watchlist, portfolio, loading, gainers, losers, addToWatchlist, removeFromWatchlist, symbols: SYMBOLS, isLive, universe }
 }
