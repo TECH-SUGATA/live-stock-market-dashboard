@@ -1,13 +1,19 @@
 import { NavLink } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { LayoutDashboard, TrendingUp, Briefcase, Star, BarChart2, ChevronLeft, ChevronRight, Zap } from 'lucide-react'
+import { LayoutDashboard, TrendingUp, Briefcase, Star, BarChart2, ChevronLeft, ChevronRight, Zap, GitCompare, SlidersHorizontal, LayoutGrid, BellRing, Code2, Bitcoin } from 'lucide-react'
 
 const NAV = [
-  { to: '/',          icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/markets',   icon: TrendingUp,      label: 'Markets'   },
-  { to: '/portfolio', icon: Briefcase,       label: 'Portfolio' },
-  { to: '/watchlist', icon: Star,            label: 'Watchlist' },
-  { to: '/analytics', icon: BarChart2,       label: 'Analytics' },
+  { to: '/',          icon: LayoutDashboard,   label: 'Dashboard' },
+  { to: '/markets',   icon: TrendingUp,        label: 'Markets'   },
+  { to: '/crypto',    icon: Bitcoin,           label: 'Crypto'    },
+  { to: '/compare',   icon: GitCompare,        label: 'Compare'   },
+  { to: '/screener',  icon: SlidersHorizontal, label: 'Screener'  },
+  { to: '/heatmap',   icon: LayoutGrid,        label: 'Heatmap'   },
+  { to: '/alerts',    icon: BellRing,          label: 'Alerts'    },
+  { to: '/portfolio', icon: Briefcase,         label: 'Portfolio' },
+  { to: '/watchlist', icon: Star,              label: 'Watchlist' },
+  { to: '/analytics', icon: BarChart2,         label: 'Analytics' },
+  { to: '/developer', icon: Code2,             label: 'Developer' },
 ]
 
 export default function Sidebar({ open, setOpen }) {
@@ -40,7 +46,7 @@ export default function Sidebar({ open, setOpen }) {
         </AnimatePresence>
       </div>
 
-      <nav style={{ flex: 1, padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <nav style={{ flex: 1, padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: 4, overflowY: 'auto' }}>
         {NAV.map(({ to, icon: Icon, label }) => (
           <NavLink key={to} to={to} end={to === '/'}
             style={({ isActive }) => ({

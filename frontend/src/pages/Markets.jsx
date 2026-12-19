@@ -21,6 +21,8 @@ function MiniChart({ data, pos }) {
   )
 }
 
+import { fmtVol } from '../components/ui'
+
 export default function Markets({ stocks = [], loading, chartData = {} }) {
   const [search, setSearch] = useState('')
   const filtered = stocks.filter(s => s.symbol.toLowerCase().includes(search.toLowerCase()))
@@ -59,7 +61,7 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
                     </span>
                   </td>
                   <td style={{ padding: '12px', textAlign: 'right' }}><MiniChart data={chartData[s.symbol]} pos={pos} /></td>
-                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#64748b' }}>{(s.volume / 1e6).toFixed(1)}M</td>
+                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#64748b' }}>{fmtVol(s.volume)}</td>
                   <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#10b981' }}>${s.high.toFixed(2)}</td>
                   <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#f43f5e' }}>${s.low.toFixed(2)}</td>
                 </tr>

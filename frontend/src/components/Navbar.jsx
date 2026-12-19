@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { LogOut, ChevronDown } from 'lucide-react'
+import { LogOut, ChevronDown, Search } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
-export default function Navbar({ sidebarOpen }) {
+export default function Navbar({ sidebarOpen, onSearch }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [menu, setMenu] = useState(false)
@@ -31,6 +31,12 @@ export default function Navbar({ sidebarOpen }) {
         <p className="text-xs text-slate-500">Welcome back</p>
         <p className="font-display font-semibold">{user.name}</p>
       </div>
+      <button onClick={onSearch} aria-label="Search stocks and pages"
+        className="hidden sm:flex items-center gap-3 rounded-xl px-4 py-2 text-sm text-slate-400 hover:text-slate-200"
+        style={{ width: 'min(380px, 36vw)', background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.22)' }}>
+        <Search size={15} /> <span className="flex-1 text-left">Search or compare stocks…</span>
+        <kbd className="text-[11px] rounded px-1.5 py-0.5" style={{ border: '1px solid rgba(99,102,241,0.3)' }}>Ctrl K</kbd>
+      </button>
       <div ref={ref} className="relative">
         <button onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu}
           className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-white/5">
