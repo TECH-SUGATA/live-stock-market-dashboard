@@ -25,6 +25,8 @@ function StatCard({ label, value, change, icon: Icon, color }) {
   )
 }
 
+import { fmtVol } from '../components/ui'
+
 export default function Dashboard({ stocks = [], gainers = [], losers = [], watchlist = [], portfolio = [], loading, chartData = {}, addToWatchlist, removeFromWatchlist }) {
   const totalValue = portfolio.reduce((sum, p) => { const s = stocks.find(x => x.symbol === p.symbol); return sum + (s ? s.price * p.shares : p.avgCost * p.shares) }, 0)
   const totalCost  = portfolio.reduce((sum, p) => sum + p.avgCost * p.shares, 0)
@@ -87,7 +89,7 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
           <div key={s.symbol} style={{ display: 'flex', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid rgba(99,102,241,0.08)' }}>
             <div style={{ flex: 1 }}>
               <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 14, color: '#f1f5f9' }}>{s.symbol}</div>
-              <div style={{ fontSize: 11, color: '#64748b' }}>Vol: {(s.volume / 1e6).toFixed(1)}M</div>
+              <div style={{ fontSize: 11, color: '#64748b' }}>Vol: {fmtVol(s.volume)}</div>
             </div>
             <div style={{ textAlign: 'right', marginRight: 16 }}>
               <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 14, color: '#f1f5f9' }}>${s.price.toFixed(2)}</div>
