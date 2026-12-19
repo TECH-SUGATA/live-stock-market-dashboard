@@ -9,6 +9,4 @@ Werkzeug==3.0.3
 python-dotenv==1.0.1
 requests==2.32.3
 gunicorn==22.0.0
-sqlalchemy-libsql==0.2.0
-libsql-experimental==0.0.55
 google-auth==2.38.0

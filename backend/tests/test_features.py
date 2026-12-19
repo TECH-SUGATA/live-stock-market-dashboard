@@ -1,7 +1,7 @@
 """Run with:  cd backend && python -m unittest -v
 
 Uses a throwaway database (override with TEST_DATABASE_URL, e.g. a
-sqlite+libsql:/// URL to exercise the Turso driver). Network calls are mocked.
+sqlite+libsqlhttp:// URL pointing at tests/mock_turso.py to exercise the Turso driver). Network calls are mocked.
 """
 import os
 import sys
@@ -203,7 +203,7 @@ class Config(unittest.TestCase):
         import config
         with mock.patch.dict(os.environ, {"TURSO_DATABASE_URL": "libsql://my-db-me.turso.io", "TURSO_AUTH_TOKEN": "tok"}):
             importlib.reload(config)
-            self.assertEqual(config.Config.SQLALCHEMY_DATABASE_URI, "sqlite+libsql://my-db-me.turso.io/?secure=true")
+            self.assertEqual(config.Config.SQLALCHEMY_DATABASE_URI, "sqlite+libsqlhttp://my-db-me.turso.io/?scheme=https")
             self.assertEqual(config.Config.SQLALCHEMY_ENGINE_OPTIONS["connect_args"], {"auth_token": "tok"})
         importlib.reload(config)
         self.assertNotIn("turso.io", config.Config.SQLALCHEMY_DATABASE_URI)
