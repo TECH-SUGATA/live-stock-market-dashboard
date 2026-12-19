@@ -92,6 +92,18 @@ StockVision consolidates the entire investment research workflow into one authen
 - Password hashing with bcrypt and protected route middleware
 - Session persistence with automatic token refresh
 
+### Search, Compare & Discovery Tools
+- **Command palette** (`Ctrl/⌘ + K`): search stocks by symbol, name or sector, jump to any page, add to watchlist
+- **Compare**: up to 3 stocks side by side — rebased performance chart, fundamentals table, shareable URL
+- **Screener**: filter by sector, market cap, P/E, dividend yield and daily movers; sortable columns
+- **Market heatmap**: sector-grouped tiles sized by market cap, coloured by daily move
+- **Price alerts**: above/below targets that notify in-app on any page (saved in the browser)
+- **Crypto**: top 25 coins via CoinGecko with 7-day sparklines
+- **Developer page**: about the author, stack and links
+
+### Live vs demo data
+Quotes and fundamentals are served by the Flask API from Finnhub (`/api/stocks/quotes`, `/api/stocks/fundamentals`) and crypto from CoinGecko (`/api/crypto/markets`). All routes require login, are cached server-side and respect the free-tier rate limits. If `FINNHUB_API_KEY` is missing or Finnhub is unavailable, the app falls back to simulated demo prices and shows a **Demo data** badge instead of **Live data**. Price history charts are always simulated (Finnhub's candle endpoint is a paid feature).
+
 ### Real-Time Stock Analytics
 - Live equity prices, bid/ask spreads, and percentage change indicators
 - Detailed company profiles with sector, market cap, and exchange metadata

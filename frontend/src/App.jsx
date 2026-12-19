@@ -10,6 +10,13 @@ import Markets from './pages/Markets'
 import Portfolio from './pages/Portfolio'
 import Watchlist from './pages/Watchlist'
 import Analytics from './pages/Analytics'
+import Compare from './pages/Compare'
+import Screener from './pages/Screener'
+import Heatmap from './pages/Heatmap'
+import Alerts, { useAlerts } from './pages/Alerts'
+import Developer from './pages/Developer'
+import Crypto from './pages/Crypto'
+import CommandPalette from './components/CommandPalette'
 import { useStockData } from './hooks/useStockData'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute, { PublicOnlyRoute } from './components/ProtectedRoute'
@@ -18,7 +25,9 @@ import Signup from './pages/Signup'
 
 function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [searchOpen, setSearchOpen] = useState(false)
   const data = useStockData()
+  const alerts = useAlerts(data.stocks)
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-void, #080d1e)' }}>
@@ -28,9 +37,10 @@ function AppLayout() {
         transition={{ type: 'spring', damping: 28, stiffness: 350 }}
         className="min-h-screen flex flex-col"
       >
-        <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
+        <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} onSearch={() => setSearchOpen(true)} />
+        <CommandPalette open={searchOpen} setOpen={setSearchOpen} stocks={data.stocks} onWatch={data.addToWatchlist} />
         <div style={{ paddingTop: '72px' }}>
-          <MarketTicker />
+          <MarketTicker stocks={data.stocks} />
         </div>
         <main className="flex-1 px-5 py-6">
           <AnimatePresence mode="wait">
@@ -40,6 +50,12 @@ function AppLayout() {
               <Route path="/portfolio" element={<Portfolio portfolio={data.portfolio} />} />
               <Route path="/watchlist" element={<Watchlist watchlist={data.watchlist} stocks={data.stocks} chartData={data.chartData} onAdd={data.addToWatchlist} onRemove={data.removeFromWatchlist} />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="/compare" element={<Compare stocks={data.stocks} chartData={data.chartData} universe={data.universe} isLive={data.isLive} />} />
+              <Route path="/screener" element={<Screener stocks={data.stocks} watchlist={data.watchlist} onAdd={data.addToWatchlist} universe={data.universe} isLive={data.isLive} />} />
+              <Route path="/heatmap" element={<Heatmap stocks={data.stocks} universe={data.universe} isLive={data.isLive} />} />
+              <Route path="/alerts" element={<Alerts stocks={data.stocks} alerts={alerts.alerts} onAdd={alerts.add} onRemove={alerts.remove} />} />
+              <Route path="/crypto" element={<Crypto />} />
+              <Route path="/developer" element={<Developer />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </AnimatePresence>

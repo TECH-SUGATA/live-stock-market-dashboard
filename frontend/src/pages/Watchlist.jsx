@@ -4,6 +4,8 @@ import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts'
 
 const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
 
+import { fmtVol } from '../components/ui'
+
 export default function Watchlist({ watchlist = [], stocks = [], chartData = {}, onAdd, onRemove }) {
   const [input, setInput] = useState('')
   const watched = stocks.filter(s => watchlist.includes(s.symbol))
@@ -65,7 +67,7 @@ export default function Watchlist({ watchlist = [], stocks = [], chartData = {},
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontFamily: 'DM Sans', fontSize: 11, color: '#64748b' }}>
                     <span>H: <span style={{ color: '#10b981' }}>${s.high.toFixed(2)}</span></span>
                     <span>L: <span style={{ color: '#f43f5e' }}>${s.low.toFixed(2)}</span></span>
-                    <span>Vol: {(s.volume / 1e6).toFixed(1)}M</span>
+                    <span>Vol: {fmtVol(s.volume)}</span>
                   </div>
                 </div>
               )
