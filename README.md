@@ -101,6 +101,25 @@ StockVision consolidates the entire investment research workflow into one authen
 - **Crypto**: top 25 coins via CoinGecko with 7-day sparklines
 - **Developer page**: about the author, stack and links
 
+### Accounts, sync & notifications
+- **Turso database**: users, watchlists and alerts live in [Turso](https://turso.tech) (hosted SQLite) so nothing is lost when Render redeploys. Without Turso configured the API falls back to a local SQLite file (fine for development).
+- **Google sign-in** (Firebase Authentication): "Continue with Google" on the login and signup pages. The server verifies the Firebase ID token and issues the same httpOnly session cookie as password login; an existing account with the same verified email is linked automatically.
+- **Sync across devices**: watchlist and price alerts are stored on your account.
+- **Push notifications** (Firebase Cloud Messaging): opt in on the Alerts page to get a browser notification when an alert fires, even when StockVision is closed.
+
+Every Firebase feature is optional: when its settings are missing the related buttons are hidden and the rest of the app works unchanged.
+
+#### Setup
+1. **Turso**: `turso db create stockvision`, then `turso db show stockvision --url` and `turso db tokens create stockvision`. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Render and redeploy; tables are created automatically.
+2. **Firebase**: create a project, then
+   - *Authentication -> Sign-in method*: enable **Google**; under *Settings -> Authorised domains* add your Vercel domain.
+   - *Project settings -> Your apps*: add a **Web app** and copy its config into the `VITE_FIREBASE_*` variables on Vercel (see `frontend/.env.example`), and set `FIREBASE_PROJECT_ID` on Render.
+   - *Project settings -> Cloud Messaging -> Web Push certificates*: generate a key pair and set it as `VITE_FIREBASE_VAPID_KEY`.
+   - *Project settings -> Service accounts -> Generate new private key*: paste the JSON (on one line) into `FIREBASE_SERVICE_ACCOUNT_JSON` on Render (push only).
+3. **Scheduled alert check**: Render's free web service sleeps, so something external must trigger the check. Create a free job at [cron-job.org](https://cron-job.org) (every 5 minutes) that sends `POST https://<your-render-app>/api/alerts/check` with the header `X-Cron-Secret: <your CRON_SECRET>`. It also keeps the API awake.
+
+Run the backend tests with `cd backend && python -m unittest -v` (set `TEST_DATABASE_URL=sqlite+libsql:////tmp/test.db` to exercise the Turso driver).
+
 ### Live vs demo data
 Quotes and fundamentals are served by the Flask API from Finnhub (`/api/stocks/quotes`, `/api/stocks/fundamentals`) and crypto from CoinGecko (`/api/crypto/markets`). All routes require login, are cached server-side and respect the free-tier rate limits. If `FINNHUB_API_KEY` is missing or Finnhub is unavailable, the app falls back to simulated demo prices and shows a **Demo data** badge instead of **Live data**. Price history charts are always simulated (Finnhub's candle endpoint is a paid feature).
 

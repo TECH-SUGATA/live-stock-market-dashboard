@@ -1,4 +1,5 @@
 import re
+import secrets
 from datetime import timedelta
 
 from flask import Blueprint, jsonify, request
@@ -6,7 +7,8 @@ from flask_jwt_extended import (create_access_token, get_jwt_identity, jwt_requi
                                 set_access_cookies, unset_jwt_cookies)
 
 from extensions import bcrypt, db, limiter
-from models import User
+from models import User, WatchlistItem
+from services.firebase import FirebaseError, verify_id_token
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
@@ -24,6 +26,15 @@ def password_problem(pw):
     if len(pw) > 72:
         return "Password must be 72 characters or fewer."
     return None
+
+
+DEFAULT_WATCHLIST = ("AAPL", "TSLA", "NVDA")
+
+
+def _seed_watchlist(user):
+    for sym in DEFAULT_WATCHLIST:
+        db.session.add(WatchlistItem(user_id=user.id, symbol=sym))
+    db.session.commit()
 
 
 def _session_response(user, remember, status=200):
@@ -56,6 +67,7 @@ def register():
                 password_hash=bcrypt.generate_password_hash(pw).decode("utf-8"))
     db.session.add(user)
     db.session.commit()
+    _seed_watchlist(user)
     return _session_response(user, remember=False, status=201)
 
 
@@ -70,6 +82,50 @@ def login():
     if not user or not bcrypt.check_password_hash(user.password_hash, pw):
         return err("Invalid email or password.", 401)
     return _session_response(user, remember=bool(d.get("remember")))
+
+
+@auth_bp.post("/google")
+@limiter.limit("10 per minute")
+def google_login():
+    """Exchange a Firebase (Google) ID token for the app's normal httpOnly session cookie."""
+    d = request.get_json(silent=True) or {}
+    token = d.get("idToken")
+    if not isinstance(token, str) or not token:
+        return err("Missing Google sign-in token.")
+    try:
+        claims = verify_id_token(token)
+    except FirebaseError as exc:
+        return err(str(exc), 401)
+    email = (claims.get("email") or "").strip().lower()
+    if not email or not claims.get("email_verified"):
+        return err("Your Google account must have a verified email address.", 403)
+    uid = claims["sub"]
+
+    user = User.query.filter_by(google_uid=uid).first()
+    if not user:
+        user = User.query.filter_by(email=email).first()
+        if user:
+            # Safe to link: Google has verified this person owns the email.
+            user.google_uid = uid
+        else:
+            name = (claims.get("name") or email.split("@")[0]).strip()[:80]
+            if len(name) < 2:
+                name = email.split("@")[0][:80].ljust(2, "_")
+            user = User(name=name, email=email, google_uid=uid,
+                        password_hash=bcrypt.generate_password_hash(secrets.token_urlsafe(32)).decode("utf-8"))
+            db.session.add(user)
+            db.session.flush()
+            for sym in DEFAULT_WATCHLIST:
+                db.session.add(WatchlistItem(user_id=user.id, symbol=sym))
+        db.session.commit()
+    return _session_response(user, remember=bool(d.get("remember")))
+
+
+@auth_bp.get("/config")
+def public_config():
+    """Tells the frontend which optional features this server has enabled."""
+    from services.firebase import auth_enabled, push_enabled
+    return jsonify({"googleSignIn": auth_enabled(), "push": push_enabled()})
 
 
 @auth_bp.post("/logout")

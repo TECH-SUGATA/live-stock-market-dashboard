@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import AuthLayout from '../components/AuthLayout'
+import GoogleButton from '../components/GoogleButton'
 import Field, { SubmitButton } from '../components/Field'
 import { useAuth } from '../context/AuthContext'
 import { errorMessage } from '../services/api'
@@ -59,6 +60,9 @@ export default function Signup() {
   return (
     <AuthLayout title="Create your account" subtitle="Start tracking markets with StockVision."
       footer={<>Already have an account? <Link to="/login" className="text-indigo-400 font-medium hover:underline">Log in</Link></>}>
+      <GoogleButton
+        onSuccess={(user) => { toast.success(`Welcome, ${user.name.split(' ')[0]}!`); navigate('/', { replace: true }) }}
+        onError={setFormError} />
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError && <div role="alert" className="rounded-xl px-4 py-3 text-sm" style={{ background: 'rgba(244,63,94,0.12)', color: '#fda4af', border: '1px solid rgba(244,63,94,0.3)' }}>{formError}</div>}
         <Field id="name" label="Full name" autoComplete="name" value={form.name} onChange={set('name')} error={errors.name} placeholder="Your full name" />
