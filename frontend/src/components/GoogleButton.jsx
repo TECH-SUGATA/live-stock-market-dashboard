@@ -14,13 +14,19 @@ function GoogleLogo() {
   )
 }
 
-/** "Continue with Google" + divider. Renders nothing unless Google sign-in is fully configured. */
+/**
+ * "or" divider + outlined "Continue with Google" button, shown under the main form button.
+ * Always visible; if Google sign-in is not enabled on this deployment yet, clicking explains why.
+ */
 export default function GoogleButton({ onSuccess, onError }) {
   const { googleAvailable, loginWithGoogle } = useAuth()
   const [busy, setBusy] = useState(false)
-  if (!googleAvailable) return null
 
   async function click() {
+    if (!googleAvailable) {
+      onError('Google sign-in is not enabled on this server yet. Please use your email and password for now.')
+      return
+    }
     setBusy(true)
     try {
       onSuccess(await loginWithGoogle(true))
@@ -30,15 +36,15 @@ export default function GoogleButton({ onSuccess, onError }) {
   }
 
   return (
-    <div className="mb-5">
+    <div className="mt-6">
+      <div className="flex items-center gap-3 mb-5 text-[11px] uppercase tracking-[0.18em] text-slate-500">
+        <span className="flex-1 h-px" style={{ background: 'rgba(148,163,184,0.18)' }} />or continue with<span className="flex-1 h-px" style={{ background: 'rgba(148,163,184,0.18)' }} />
+      </div>
       <button type="button" onClick={click} disabled={busy}
-        className="w-full flex items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition disabled:opacity-60"
-        style={{ background: '#fff', color: '#1f2937' }}>
+        className="w-full flex items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/5 disabled:opacity-60"
+        style={{ background: 'transparent', border: '1px solid rgba(129,140,248,0.4)' }}>
         <GoogleLogo /> {busy ? 'Opening Google…' : 'Continue with Google'}
       </button>
-      <div className="flex items-center gap-3 mt-5 text-xs text-slate-500">
-        <span className="flex-1 h-px" style={{ background: 'rgba(148,163,184,0.2)' }} />or<span className="flex-1 h-px" style={{ background: 'rgba(148,163,184,0.2)' }} />
-      </div>
     </div>
   )
 }

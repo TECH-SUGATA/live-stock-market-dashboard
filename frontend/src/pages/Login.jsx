@@ -40,9 +40,6 @@ export default function Login() {
   return (
     <AuthLayout title="Welcome back" subtitle="Log in to your StockVision account."
       footer={<>New to StockVision? <Link to="/signup" className="text-indigo-400 font-medium hover:underline">Create an account</Link></>}>
-      <GoogleButton
-        onSuccess={(user) => { toast.success(`Welcome, ${user.name.split(' ')[0]}!`); navigate(location.state?.from || '/', { replace: true }) }}
-        onError={setFormError} />
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError && <div role="alert" className="rounded-xl px-4 py-3 text-sm" style={{ background: 'rgba(244,63,94,0.12)', color: '#fda4af', border: '1px solid rgba(244,63,94,0.3)' }}>{formError}</div>}
         <Field id="email" label="Email address" type="email" autoComplete="email" inputMode="email" value={form.email} onChange={set('email')} error={errors.email} placeholder="you@example.com" />
@@ -53,6 +50,9 @@ export default function Login() {
         </label>
         <SubmitButton loading={loading}>{loading ? 'Logging in…' : 'Log in'}</SubmitButton>
       </form>
+      <GoogleButton
+        onSuccess={(user) => { toast.success(`Welcome, ${user.name.split(' ')[0]}!`); navigate(location.state?.from || '/', { replace: true }) }}
+        onError={setFormError} />
     </AuthLayout>
   )
 }
