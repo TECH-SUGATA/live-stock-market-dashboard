@@ -3,6 +3,7 @@ from datetime import timedelta
 from dotenv import load_dotenv
 
 load_dotenv()
+import libsql_http  # noqa: E402,F401  (registers the sqlite+libsqlhttp dialect)
 
 
 TURSO_URL = os.getenv("TURSO_DATABASE_URL", "").strip()
@@ -12,9 +13,12 @@ TURSO_TOKEN = os.getenv("TURSO_AUTH_TOKEN", "").strip()
 def _db_url():
     # Turso (hosted libSQL) wins when configured. Render's free disk is wiped on
     # every deploy, so a local SQLite file would lose all users and data.
+    # Uses our pure-Python HTTPS driver (libsql_http.py), not the native
+    # libsql-experimental package, which crashes on Render's free instances.
     if TURSO_URL:
+        scheme = "http" if TURSO_URL.startswith("http://") else "https"
         host = TURSO_URL.split("://", 1)[-1].strip("/")
-        return f"sqlite+libsql://{host}/?secure=true"
+        return f"sqlite+libsqlhttp://{host}/?scheme={scheme}"
     url = os.getenv("DATABASE_URL", "sqlite:///stockvision.db")
     # Render/Heroku style URLs use the legacy "postgres://" scheme
     return url.replace("postgres://", "postgresql://", 1) if url.startswith("postgres://") else url
@@ -32,7 +36,7 @@ class Config:
     SQLALCHEMY_DATABASE_URI = _db_url()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = (
-        {"connect_args": {"auth_token": TURSO_TOKEN}, "pool_pre_ping": True, "pool_recycle": 240}
+        {"connect_args": {"auth_token": TURSO_TOKEN}, "pool_recycle": 240}
         if TURSO_URL else {"pool_pre_ping": True}
     )
     RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")

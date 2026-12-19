@@ -118,7 +118,7 @@ Every Firebase feature is optional: when its settings are missing the related bu
    - *Project settings -> Service accounts -> Generate new private key*: paste the JSON (on one line) into `FIREBASE_SERVICE_ACCOUNT_JSON` on Render (push only).
 3. **Scheduled alert check**: Render's free web service sleeps, so something external must trigger the check. Create a free job at [cron-job.org](https://cron-job.org) (every 5 minutes) that sends `POST https://<your-render-app>/api/alerts/check` with the header `X-Cron-Secret: <your CRON_SECRET>`. It also keeps the API awake.
 
-Run the backend tests with `cd backend && python -m unittest -v` (set `TEST_DATABASE_URL=sqlite+libsql:////tmp/test.db` to exercise the Turso driver).
+Run the backend tests with `cd backend && python -m unittest -v` (the Turso driver is covered by `tests/test_turso_driver.py` against a fake Turso server; run the whole suite against it with `python tests/mock_turso.py 8099 tok &` and `TEST_DATABASE_URL="sqlite+libsqlhttp://127.0.0.1:8099/?scheme=http"`).
 
 ### Live vs demo data
 Quotes and fundamentals are served by the Flask API from Finnhub (`/api/stocks/quotes`, `/api/stocks/fundamentals`) and crypto from CoinGecko (`/api/crypto/markets`). All routes require login, are cached server-side and respect the free-tier rate limits. If `FINNHUB_API_KEY` is missing or Finnhub is unavailable, the app falls back to simulated demo prices and shows a **Demo data** badge instead of **Live data**. Price history charts are always simulated (Finnhub's candle endpoint is a paid feature).
