@@ -6,6 +6,7 @@ from flask_cors import CORS
 from config import config
 from extensions import bcrypt, db, jwt, limiter
 from routes.auth import auth_bp
+from routes.crypto import crypto_bp
 from routes.portfolio import portfolio_bp
 from routes.stocks import stocks_bp
 from routes.watchlist import watchlist_bp
@@ -21,7 +22,7 @@ def create_app(env=None):
     limiter.init_app(app)
     CORS(app, origins=[app.config["FRONTEND_URL"]], supports_credentials=True)
 
-    for bp in (auth_bp, stocks_bp, watchlist_bp, portfolio_bp):
+    for bp in (auth_bp, stocks_bp, crypto_bp, watchlist_bp, portfolio_bp):
         app.register_blueprint(bp)
 
     @app.get("/")

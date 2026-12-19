@@ -1,32 +1,9 @@
-import { useEffect, useState } from 'react'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 
-const TICKERS = [
-  { symbol: 'AAPL',  price: 189.30, change: 1.24  },
-  { symbol: 'GOOGL', price: 175.50, change: -0.53 },
-  { symbol: 'MSFT',  price: 415.20, change: 2.11  },
-  { symbol: 'TSLA',  price: 248.90, change: -3.42 },
-  { symbol: 'AMZN',  price: 192.10, change: 0.88  },
-  { symbol: 'NVDA',  price: 875.40, change: 5.67  },
-  { symbol: 'META',  price: 504.20, change: -1.23 },
-  { symbol: 'NFLX',  price: 628.80, change: 3.14  },
-  { symbol: 'BTC',   price: 67420,  change: 2.34  },
-  { symbol: 'ETH',   price: 3540,   change: -1.12 },
-]
-
-export default function MarketTicker() {
-  const [tickers, setTickers] = useState(TICKERS)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTickers(prev => prev.map(t => ({
-        ...t,
-        price: +(t.price * (1 + (Math.random() - 0.5) * 0.002)).toFixed(2),
-        change: +(t.change + (Math.random() - 0.5) * 0.1).toFixed(2),
-      })))
-    }, 3000)
-    return () => clearInterval(interval)
-  }, [])
+// Shows the same quotes as the rest of the app (live or demo), so the ticker
+// can never disagree with the dashboard.
+export default function MarketTicker({ stocks = [] }) {
+  const tickers = stocks.slice(0, 12).map((s) => ({ symbol: s.symbol, price: s.price, change: s.changePct }))
 
   const doubled = [...tickers, ...tickers]
 
@@ -49,7 +26,7 @@ export default function MarketTicker() {
             borderRight: '1px solid rgba(99,102,241,0.1)',
           }}>
             <span style={{ color: '#94a3b8', fontWeight: 600 }}>{t.symbol}</span>
-            <span style={{ color: '#f1f5f9', fontWeight: 500 }}>${t.price.toLocaleString()}</span>
+            <span style={{ color: '#f1f5f9', fontWeight: 500 }}>${t.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
             <span style={{ color: t.change >= 0 ? '#10b981' : '#f43f5e', display: 'flex', alignItems: 'center', gap: 2 }}>
               {t.change >= 0 ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
               {t.change >= 0 ? '+' : ''}{t.change.toFixed(2)}%
