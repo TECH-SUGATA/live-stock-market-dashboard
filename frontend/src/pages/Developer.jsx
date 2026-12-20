@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Github, ExternalLink, Code2, Server, Database, ShieldCheck, Sparkles, Layers } from 'lucide-react'
+import { Github, ExternalLink, Code2, Server, Database, ShieldCheck, Sparkles, Layers, Bell, KeyRound, Wrench, Star } from 'lucide-react'
 import { Page, card } from '../components/ui'
 
 const LINKS = {
@@ -8,17 +8,28 @@ const LINKS = {
   demo: 'https://live-stock-market-dashboard-app.vercel.app/',
 }
 
+const STATS = [
+  { v: '11', l: 'App pages' },
+  { v: '26', l: 'API endpoints' },
+  { v: '25', l: 'Backend tests' },
+  { v: '3', l: 'Live integrations' },
+]
+
 const STACK = [
-  { icon: Code2, title: 'Frontend', items: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Recharts'] },
-  { icon: Server, title: 'Backend', items: ['Python', 'Flask REST API', 'JWT auth (httpOnly cookie)', 'bcrypt'] },
-  { icon: Database, title: 'Data', items: ['SQLAlchemy ORM', 'SQLite', 'Finnhub & CoinGecko ready'] },
-  { icon: Layers, title: 'Deploy', items: ['Vercel (frontend)', 'Render (API)'] },
+  { icon: Code2, title: 'Frontend', items: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Recharts', 'React Router'] },
+  { icon: Server, title: 'Backend', items: ['Python', 'Flask REST API', 'JWT in httpOnly cookies', 'CSRF protection', 'bcrypt', 'Rate limiting'] },
+  { icon: Database, title: 'Data', items: ['SQLAlchemy ORM', 'Turso (libSQL)', 'Finnhub', 'CoinGecko', 'Server-side caching'] },
+  { icon: KeyRound, title: 'Identity & push', items: ['Firebase Auth (Google)', 'Cloud Messaging web push', 'Service worker'] },
+  { icon: Layers, title: 'Deploy', items: ['Vercel (frontend)', 'Render (API)', 'cron-job.org (alerts)'] },
 ]
 
 const HIGHLIGHTS = [
-  { icon: ShieldCheck, t: 'Secure by design', d: 'Cookie-based JWT with CSRF protection and hashed passwords — no tokens in localStorage.' },
-  { icon: Sparkles, t: 'Insight tools', d: 'Search, side-by-side comparison, screener, heatmap and price alerts in one terminal.' },
-  { icon: Layers, t: 'Decoupled architecture', d: 'Independently deployable React SPA and Flask API over a clean REST contract.' },
+  { icon: ShieldCheck, t: 'Secure by design', d: 'Cookie-based JWT with CSRF protection, bcrypt-hashed passwords and server-verified Google sign-in. No tokens in localStorage.' },
+  { icon: Sparkles, t: 'Insight tools', d: 'Command palette, side-by-side comparison, screener, sector heatmap and crypto markets in one terminal.' },
+  { icon: Bell, t: 'Alerts that reach you', d: 'Price alerts are checked on the server and delivered as browser push notifications, even when the tab is closed.' },
+  { icon: Layers, t: 'Decoupled architecture', d: 'Independently deployable React SPA and Flask API over a clean REST contract, with data that survives every deploy.' },
+  { icon: Wrench, t: 'Debugged in production', d: 'The official Turso driver crashed on Render, so I replaced it with a small pure-Python HTTPS driver and tested it against a fake Turso server.' },
+  { icon: Database, t: 'Honest data', d: 'Every screen labels data as Live or Demo. Simulated numbers are never presented as real market data.' },
 ]
 
 export default function Developer() {
@@ -33,17 +44,27 @@ export default function Developer() {
             <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 28, fontWeight: 700, color: '#f1f5f9' }}>Sugata Nayak</div>
             <div style={{ color: '#a5b4fc', fontSize: 14, marginTop: 2 }}>Full-Stack Software Engineer · FinTech &amp; AI Systems</div>
             <p style={{ color: '#94a3b8', fontSize: 13.5, marginTop: 10, maxWidth: 560, lineHeight: 1.6 }}>
-              Builds data-intensive web products at the intersection of finance and modern web technology — from API design and authentication to polished, responsive interfaces.
+              Builds data-intensive web products at the intersection of finance and modern web technology, from API design, authentication and databases to alerts, push notifications and polished, responsive interfaces. StockVision is built and shipped end to end by one developer.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <a href={LINKS.github} target="_blank" rel="noreferrer" style={btn(true)}><Github size={16} /> GitHub</a>
             <a href={LINKS.repo} target="_blank" rel="noreferrer" style={btn(false)}><ExternalLink size={16} /> Source code</a>
+            <a href={LINKS.repo} target="_blank" rel="noreferrer" style={btn(false)}><Star size={16} /> Star the repo</a>
           </div>
         </div>
       </motion.div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16 }}>
+        {STATS.map(({ v, l }) => (
+          <div key={l} style={{ ...card, textAlign: 'center' }}>
+            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 30, fontWeight: 700, background: 'linear-gradient(135deg,#818cf8,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{v}</div>
+            <div style={{ color: '#94a3b8', fontSize: 12.5, marginTop: 2 }}>{l}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16 }}>
         {STACK.map(({ icon: Icon, title, items }) => (
           <div key={title} style={card}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
@@ -57,7 +78,7 @@ export default function Developer() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
         {HIGHLIGHTS.map(({ icon: Icon, t, d }) => (
           <div key={t} style={card}>
             <Icon size={20} color="#06b6d4" />
@@ -74,7 +95,7 @@ export default function Developer() {
         </div>
         <a href={`${LINKS.repo}/issues`} target="_blank" rel="noreferrer" style={btn(true)}>Open an issue</a>
       </div>
-      <p style={{ textAlign: 'center', fontSize: 11, color: '#475569' }}>StockVision v2.0 · MIT License · Market data shown in this build is simulated for demonstration.</p>
+      <p style={{ textAlign: 'center', fontSize: 11, color: '#475569' }}>StockVision · MIT License · Quotes are live when the data provider is available and always labelled; price history is simulated. Educational project, not financial advice.</p>
     </Page>
   )
 }
