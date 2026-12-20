@@ -330,6 +330,8 @@ Ideas and pull requests are welcome. Please open an issue first for larger chang
 **Sugata Nayak**<br />
 Full-stack developer, building data-heavy products at the intersection of finance and the web.
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Sugata_Nayak-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sugata-nayak-343099322)
+[![Portfolio](https://img.shields.io/badge/Portfolio-tech--sugata.github.io-8B5CF6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tech-sugata.github.io/PORTFOLIO/)
 [![GitHub](https://img.shields.io/badge/GitHub-TECH--SUGATA-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TECH-SUGATA)
 [![Live app](https://img.shields.io/badge/Live-StockVision-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://live-stock-market-dashboard-app.vercel.app/)
 

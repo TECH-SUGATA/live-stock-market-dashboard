@@ -1,12 +1,25 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, ExternalLink, Code2, Server, Database, ShieldCheck, Sparkles, Layers, Bell, KeyRound, Wrench, Star } from 'lucide-react'
+import { Github, Code2, Server, Database, ShieldCheck, Sparkles, Layers, Bell, KeyRound, Wrench, Star, Linkedin, Globe, Mail, ArrowUpRight } from 'lucide-react'
 import { Page, card } from '../components/ui'
+
+const AVATAR = 'https://avatars.githubusercontent.com/u/223021104?v=4&s=240' // GitHub profile photo; falls back to initials
 
 const LINKS = {
   github: 'https://github.com/TECH-SUGATA',
+  linkedin: 'https://www.linkedin.com/in/sugata-nayak-343099322',
+  portfolio: 'https://tech-sugata.github.io/PORTFOLIO/',
+  email: 'mailto:sugatanayak65@gmail.com',
   repo: 'https://github.com/TECH-SUGATA/live-stock-market-dashboard',
   demo: 'https://live-stock-market-dashboard-app.vercel.app/',
 }
+
+const CONTACT = [
+  { icon: Linkedin, label: 'LinkedIn', value: 'sugata-nayak', href: LINKS.linkedin, color: '#38bdf8' },
+  { icon: Globe, label: 'Portfolio', value: 'tech-sugata.github.io/PORTFOLIO', href: LINKS.portfolio, color: '#a78bfa' },
+  { icon: Github, label: 'GitHub', value: 'TECH-SUGATA', href: LINKS.github, color: '#e2e8f0' },
+  { icon: Mail, label: 'Email', value: 'sugatanayak65@gmail.com', href: LINKS.email, color: '#34d399' },
+]
 
 const STATS = [
   { v: '11', l: 'App pages' },
@@ -39,7 +52,7 @@ export default function Developer() {
         style={{ ...card, position: 'relative', overflow: 'hidden', padding: 32, borderColor: 'rgba(99,102,241,0.35)', background: 'linear-gradient(135deg, rgba(99,102,241,0.16), rgba(6,182,212,0.07) 60%, rgba(15,20,40,0.85))' }}>
         <div style={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,58,237,0.35), transparent 70%)' }} />
         <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap', position: 'relative' }}>
-          <div style={{ width: 88, height: 88, borderRadius: 24, background: 'linear-gradient(135deg,#6366f1,#06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontSize: 32, fontWeight: 700, color: '#fff', boxShadow: '0 12px 40px rgba(99,102,241,0.45)' }}>SN</div>
+          <Avatar />
           <div style={{ flex: 1, minWidth: 240 }}>
             <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 28, fontWeight: 700, color: '#f1f5f9' }}>Sugata Nayak</div>
             <div style={{ color: '#a5b4fc', fontSize: 14, marginTop: 2 }}>Full-Stack Software Engineer · FinTech &amp; AI Systems</div>
@@ -48,12 +61,29 @@ export default function Developer() {
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a href={LINKS.github} target="_blank" rel="noreferrer" style={btn(true)}><Github size={16} /> GitHub</a>
-            <a href={LINKS.repo} target="_blank" rel="noreferrer" style={btn(false)}><ExternalLink size={16} /> Source code</a>
+            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" style={btn(true)}><Linkedin size={16} /> Connect</a>
+            <a href={LINKS.portfolio} target="_blank" rel="noreferrer" style={btn(false)}><Globe size={16} /> Portfolio</a>
             <a href={LINKS.repo} target="_blank" rel="noreferrer" style={btn(false)}><Star size={16} /> Star the repo</a>
           </div>
         </div>
       </motion.div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 16 }}>
+        {CONTACT.map(({ icon: Icon, label, value, href, color }) => (
+          <motion.a key={label} href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer"
+            whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+            style={{ ...card, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 14, padding: 16 }}>
+            <span style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Icon size={19} color={color} />
+            </span>
+            <span style={{ minWidth: 0, flex: 1 }}>
+              <span style={{ display: 'block', color: '#64748b', fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase' }}>{label}</span>
+              <span style={{ display: 'block', color: '#e2e8f0', fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>
+            </span>
+            <ArrowUpRight size={16} color="#64748b" />
+          </motion.a>
+        ))}
+      </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16 }}>
         {STATS.map(({ v, l }) => (
@@ -97,6 +127,22 @@ export default function Developer() {
       </div>
       <p style={{ textAlign: 'center', fontSize: 11, color: '#475569' }}>StockVision · MIT License · Quotes are live when the data provider is available and always labelled; price history is simulated. Educational project, not financial advice.</p>
     </Page>
+  )
+}
+
+function Avatar() {
+  const [failed, setFailed] = useState(false)
+  return (
+    <div style={{ position: 'relative', width: 96, height: 96, flexShrink: 0 }}>
+      <div style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'conic-gradient(from 140deg, #6366f1, #06b6d4, #8b5cf6, #6366f1)', filter: 'blur(0.3px)', boxShadow: '0 12px 40px rgba(99,102,241,0.45)' }} />
+      <div style={{ position: 'absolute', inset: -1, borderRadius: '50%', background: '#0b1020' }} />
+      {failed ? (
+        <div style={{ position: 'absolute', inset: 2, borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontSize: 32, fontWeight: 700, color: '#fff' }}>SN</div>
+      ) : (
+        <img src={AVATAR} alt="Sugata Nayak" width={96} height={96} onError={() => setFailed(true)} referrerPolicy="no-referrer"
+          style={{ position: 'absolute', inset: 2, width: 92, height: 92, borderRadius: '50%', objectFit: 'cover' }} />
+      )}
+    </div>
   )
 }
 
