@@ -2,527 +2,339 @@
 
 <br />
 
-```
- ____  _             _    __     ___     _             
-/ ___|| |_ ___   ___| | __\ \   / (_)___(_) ___  _ __  
-\___ \| __/ _ \ / __| |/ / \ \ / /| / __| |/ _ \| '_ \ 
- ___) | || (_) | (__|   <   \ V / | \__ \ | (_) | | | |
-|____/ \__\___/ \___|_|\_\   \_/  |_|___/_|\___/|_| |_|
-```
+<img src="frontend/public/favicon.svg" alt="StockVision logo" width="84" height="84" />
 
-# StockVision — AI-Powered Financial Intelligence Platform
+# StockVision
 
-**Enterprise-grade financial analytics. Real-time market intelligence. AI-driven investment insights.**
+### A premium market-intelligence dashboard for stocks and crypto
+
+Compare stocks side by side, screen the market, read the heatmap, set price alerts that reach your browser, and sign in with Google. All of it syncs across your devices.
 
 <br />
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-00C896?style=for-the-badge&logo=vercel&logoColor=white)](https://live-stock-market-dashboard-app.vercel.app/)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TECH-SUGATA/live-stock-market-dashboard)
+[![Live demo](https://img.shields.io/badge/%E2%9A%A1%20Live%20demo-Open%20the%20app-6366F1?style=for-the-badge&labelColor=0B1020)](https://live-stock-market-dashboard-app.vercel.app/)
+[![API health](https://img.shields.io/badge/API-Health%20check-10B981?style=for-the-badge&labelColor=0B1020)](https://live-stock-market-dashboard.onrender.com/api/health)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&labelColor=0B1020)](LICENSE)
+
+![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite_5-20232A?style=flat-square&logo=vite&logoColor=A78BFA)
+![Tailwind](https://img.shields.io/badge/Tailwind_3-20232A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-20232A?style=flat-square&logo=framer&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask_3-20232A?style=flat-square&logo=flask&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy_2-20232A?style=flat-square&logo=sqlalchemy&logoColor=red)
+![Turso](https://img.shields.io/badge/Turso-20232A?style=flat-square&logo=turso&logoColor=4FF8D2)
+![Firebase](https://img.shields.io/badge/Firebase-20232A?style=flat-square&logo=firebase&logoColor=FFCA28)
+![Vercel](https://img.shields.io/badge/Vercel-20232A?style=flat-square&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-20232A?style=flat-square&logo=render&logoColor=46E3B7)
 
 <br />
 
-![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=flat-square&logo=flask&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-CC2927?style=flat-square&logo=databricks&logoColor=white)
-![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Render](https://img.shields.io/badge/API-Render-46E3B7?style=flat-square&logo=render&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+<img src="docs/screenshots/dashboard.jpg" alt="StockVision dashboard" width="900" />
 
-<br />
+<sub>Screenshots use the app's built-in demo data, which is labelled with a "Demo data" badge in the UI.</sub>
 
 </div>
 
----
-
-## Overview
-
-StockVision is a full-stack financial intelligence platform that unifies real-time stock market data, AI-powered investment analysis, cryptocurrency tracking, and personalized portfolio management into a single, cohesive dashboard experience.
-
-Built with a production-grade React + Flask architecture and integrated with live financial data APIs, StockVision demonstrates deep end-to-end engineering — from secure JWT authentication and RESTful backend design to predictive recommendation algorithms and responsive, glassmorphism-styled UI.
-
-> **Target Users:** Individual investors, active traders, finance students, and analytics-focused professionals seeking a unified view of market data and portfolio performance.
-
-
-### 🌐 Live Application
-https://live-stock-market-dashboard-app.vercel.app/
-
-### 📂 GitHub Repository
-https://github.com/TECH-SUGATA/live-stock-market-dashboard
-
-### 👨‍💻 Developer
-Sugata Nayak
+<br />
 
 ---
 
-## The Problem
+## Contents
 
-Modern investors navigate a fragmented ecosystem: separate tools for stock screening, portfolio tracking, crypto markets, and financial news. Most retail-facing platforms offer surface-level dashboards without actionable intelligence — requiring users to cross-reference multiple services, parse raw data manually, and make investment decisions without contextual support.
-
-**Key pain points addressed:**
-
-- Fragmented market data across multiple platforms with no unified view
-- Lack of explainable, AI-backed buy/hold/sell signals for individual investors
-- No seamless correlation between news events and portfolio holdings
-- Complex portfolio tracking tools inaccessible to non-professional users
+[Why StockVision](#why-stockvision) · [Features](#features) · [Tour](#tour) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Configuration](#configuration) · [Deploy](#deploy) · [API](#api-reference) · [Security](#security) · [Testing](#testing) · [Roadmap](#roadmap) · [Author](#author)
 
 ---
 
-## Solution Architecture
+## Why StockVision
 
-StockVision consolidates the entire investment research workflow into one authenticated, data-rich application:
+Most hobby dashboards are a pretty chart on top of fake numbers. StockVision is built the other way round: a real product shape with the unglamorous parts done properly.
 
-| Layer | Capability |
-|---|---|
-| **Data Ingestion** | Live market feeds via Finnhub and CoinGecko APIs |
-| **Backend Engine** | Python/Flask REST API with SQLAlchemy ORM and JWT-secured endpoints |
-| **AI Layer** | Custom recommendation engine with confidence scoring and trend analysis |
-| **Frontend** | React + Vite SPA with Recharts visualizations and Framer Motion transitions |
-| **Persistence** | User portfolios, watchlists, and session data stored in SQLite |
+- **Honest data.** Quotes come from Finnhub and crypto from CoinGecko, cached on the server. If a provider is unavailable, the app falls back to simulated data and says so with a visible **Live data** / **Demo data** badge. It never passes demo numbers off as real ones.
+- **Real accounts.** Email and password or Google sign-in, with httpOnly cookie sessions. Your watchlist and alerts follow you to any device.
+- **Alerts that find you.** Price alerts are evaluated on the server and delivered as browser push notifications, even when the tab is closed.
+- **Data that survives.** The database is hosted [Turso](https://turso.tech) (libSQL), so a redeploy never wipes users.
+- **Fast to use.** Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> anywhere to find a stock, jump to a page or add to your watchlist.
 
 ---
 
-## Core Features
+## Features
 
-### Authentication & Security
-- JWT-based login and registration with secure token lifecycle management
-- Password hashing with bcrypt and protected route middleware
-- Session persistence with automatic token refresh
-
-### Search, Compare & Discovery Tools
-- **Command palette** (`Ctrl/⌘ + K`): search stocks by symbol, name or sector, jump to any page, add to watchlist
-- **Compare**: up to 3 stocks side by side — rebased performance chart, fundamentals table, shareable URL
-- **Screener**: filter by sector, market cap, P/E, dividend yield and daily movers; sortable columns
-- **Market heatmap**: sector-grouped tiles sized by market cap, coloured by daily move
-- **Price alerts**: above/below targets that notify in-app on any page (saved in the browser)
-- **Crypto**: top 25 coins via CoinGecko with 7-day sparklines
-- **Developer page**: about the author, stack and links
-
-### Accounts, sync & notifications
-- **Turso database**: users, watchlists and alerts live in [Turso](https://turso.tech) (hosted SQLite) so nothing is lost when Render redeploys. Without Turso configured the API falls back to a local SQLite file (fine for development).
-- **Google sign-in** (Firebase Authentication): "Continue with Google" on the login and signup pages. The server verifies the Firebase ID token and issues the same httpOnly session cookie as password login; an existing account with the same verified email is linked automatically.
-- **Sync across devices**: watchlist and price alerts are stored on your account.
-- **Push notifications** (Firebase Cloud Messaging): opt in on the Alerts page to get a browser notification when an alert fires, even when StockVision is closed.
-
-Every Firebase feature is optional: when its settings are missing the related buttons are hidden and the rest of the app works unchanged.
-
-#### Setup
-1. **Turso**: `turso db create stockvision`, then `turso db show stockvision --url` and `turso db tokens create stockvision`. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Render and redeploy; tables are created automatically.
-2. **Firebase**: create a project, then
-   - *Authentication -> Sign-in method*: enable **Google**; under *Settings -> Authorised domains* add your Vercel domain.
-   - *Project settings -> Your apps*: add a **Web app** and copy its config into the `VITE_FIREBASE_*` variables on Vercel (see `frontend/.env.example`), and set `FIREBASE_PROJECT_ID` on Render.
-   - *Project settings -> Cloud Messaging -> Web Push certificates*: generate a key pair and set it as `VITE_FIREBASE_VAPID_KEY`.
-   - *Project settings -> Service accounts -> Generate new private key*: paste the JSON (on one line) into `FIREBASE_SERVICE_ACCOUNT_JSON` on Render (push only).
-3. **Scheduled alert check**: Render's free web service sleeps, so something external must trigger the check. Create a free job at [cron-job.org](https://cron-job.org) (every 5 minutes) that sends `POST https://<your-render-app>/api/alerts/check` with the header `X-Cron-Secret: <your CRON_SECRET>`. It also keeps the API awake.
-
-Run the backend tests with `cd backend && python -m unittest -v` (the Turso driver is covered by `tests/test_turso_driver.py` against a fake Turso server; run the whole suite against it with `python tests/mock_turso.py 8099 tok &` and `TEST_DATABASE_URL="sqlite+libsqlhttp://127.0.0.1:8099/?scheme=http"`).
-
-### Live vs demo data
-Quotes and fundamentals are served by the Flask API from Finnhub (`/api/stocks/quotes`, `/api/stocks/fundamentals`) and crypto from CoinGecko (`/api/crypto/markets`). All routes require login, are cached server-side and respect the free-tier rate limits. If `FINNHUB_API_KEY` is missing or Finnhub is unavailable, the app falls back to simulated demo prices and shows a **Demo data** badge instead of **Live data**. Price history charts are always simulated (Finnhub's candle endpoint is a paid feature).
-
-### Real-Time Stock Analytics
-- Live equity prices, bid/ask spreads, and percentage change indicators
-- Detailed company profiles with sector, market cap, and exchange metadata
-- Interactive candlestick charts with OHLCV data rendering
-- Top Gainers & Losers leaderboard refreshed on live market cycles
-- Smart stock search with autocomplete powered by symbol and name matching
-
-### Portfolio & Watchlist Management
-- Personalized watchlists with add/remove and drag-to-prioritize support
-- Portfolio holding tracker with cost-basis and unrealized P&L views
-- User-scoped data isolated per authenticated session
-
-### AI Recommendation Engine
-- Algorithmic **Buy / Hold / Sell** signal generation per ticker
-- Confidence scoring (0–100%) derived from multi-factor momentum analysis
-- Trend classification with directional indicators (bullish, bearish, neutral)
-- Human-readable insight summaries explaining each recommendation
-
-### Cryptocurrency Tracking
-- Live data for top cryptocurrencies sourced from CoinGecko
-- Market capitalization rankings with 24-hour price deltas
-- Sparkline-style price movement charts per asset
-
-### Market Intelligence Feed
-- Real-time financial news aggregated from Finnhub's global news API
-- Company-specific news surfaced contextually on stock detail pages
-- Sentiment-aware article categorization for rapid market scanning
-
-### UI / UX System
-- Fully responsive layout — optimized for desktop, tablet, and mobile
-- Dark and Light theme toggle with system preference detection
-- Glassmorphism card design with depth-layered visual hierarchy
-- Page transitions and micro-interactions powered by Framer Motion
-
----
-
-## System Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          CLIENT (Browser)                           │
-│                                                                     │
-│   React 18 + Vite SPA                                               │
-│   ┌────────────┐  ┌──────────────┐  ┌──────────────┐               │
-│   │  Dashboard │  │  Auth Pages  │  │  Portfolio   │               │
-│   └────────────┘  └──────────────┘  └──────────────┘               │
-│   ┌────────────┐  ┌──────────────┐  ┌──────────────┐               │
-│   │  AI Engine │  │  Crypto View │  │  News Feed   │               │
-│   └────────────┘  └──────────────┘  └──────────────┘               │
-│              │                │                                     │
-│          Axios HTTP       Framer Motion / Recharts                  │
-└──────────────┼──────────────────────────────────────────────────────┘
-               │
-               │  REST API  (JWT Protected)
-               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                     BACKEND (Python / Flask)                        │
-│                                                                     │
-│   ┌──────────────────────────────────────────────────────────────┐  │
-│   │  API Routes                                                  │  │
-│   │  /auth  /stocks  /portfolio  /watchlist  /crypto  /news      │  │
-│   └──────────────────────────────────────────────────────────────┘  │
-│   ┌────────────────────┐  ┌───────────────────────────────────────┐ │
-│   │  JWT Middleware     │  │  AI Recommendation Engine            │ │
-│   │  bcrypt Hashing    │  │  Multi-Factor Signal Processor        │ │
-│   └────────────────────┘  └───────────────────────────────────────┘ │
-│   ┌──────────────────────────────────────────────────────────────┐  │
-│   │  SQLAlchemy ORM → SQLite                                     │  │
-│   │  Models: User · Portfolio · Watchlist · StockCache           │  │
-│   └──────────────────────────────────────────────────────────────┘  │
-└─────────────────────────┬───────────────────────────────────────────┘
-                          │
-          ┌───────────────┴───────────────┐
-          ▼                               ▼
- ┌─────────────────┐           ┌─────────────────────┐
- │   Finnhub API   │           │   CoinGecko API      │
- │  Stock Quotes   │           │  Crypto Markets      │
- │  Company Data   │           │  Market Caps         │
- │  Financial News │           │  Price History       │
- └─────────────────┘           └─────────────────────┘
-```
-
----
-
-## Technology Stack
-
-### Frontend
-
-| Technology | Version | Purpose |
+| | Feature | What you get |
 |---|---|---|
-| React.js | 18 | Component-based UI framework |
-| Vite | 5 | High-performance build tooling |
-| Tailwind CSS | 3 | Utility-first styling system |
-| Framer Motion | 11 | Animation and transition engine |
-| Recharts | 2 | Financial chart library |
-| Axios | 1 | HTTP client for REST API communication |
+| 🔎 | **Command palette** | <kbd>Ctrl/⌘ K</kbd> search by symbol, name or sector. Jump to any page, compare, or add to your watchlist without touching the mouse. |
+| ⚖️ | **Compare** | Up to 3 stocks side by side: performance chart rebased to 0%, a fundamentals table that highlights the best value in each row, and a shareable URL (`/compare?symbols=AAPL,MSFT,NVDA`). |
+| 🧮 | **Screener** | Filter by sector, market cap, P/E, dividend yield and daily movers. Sortable columns, and one-click add to watchlist. |
+| 🟩 | **Market heatmap** | Sector-grouped tiles sized by market cap and coloured by today's move, with a market-breadth summary. Click a tile to compare. |
+| 🔔 | **Price alerts** | "Above" or "below" targets, stored on your account. Checked on the server and delivered as in-app toasts and browser push notifications. |
+| ₿ | **Crypto** | Top 25 coins from CoinGecko with market cap, volume, 24h and 7d change, and sparklines. |
+| ⭐ | **Watchlist & portfolio** | Holdings with cost basis and P&L. Your watchlist is synced to your account, with optimistic updates. |
+| 🔐 | **Google sign-in** | Firebase Authentication, verified on the server. An existing account with the same verified email is linked automatically. |
+| 📱 | **Responsive UI** | A dark, glassy interface with Framer Motion transitions that works from phone to desktop. |
+| 👤 | **Developer page** | About the author, the stack and links. |
 
-### Backend
-
-| Technology | Purpose |
-|---|---|
-| Python 3.11 | Core runtime |
-| Flask | Lightweight REST API framework |
-| SQLAlchemy | ORM for database abstraction |
-| PyJWT | Token generation and validation |
-| bcrypt | Password hashing |
-
-### Infrastructure & APIs
-
-| Service | Role |
-|---|---|
-| Vercel | Frontend deployment and CDN |
-| Render | Backend API hosting |
-| SQLite | Relational data persistence |
-| Finnhub API | Real-time equity data and financial news |
-| CoinGecko API | Cryptocurrency market data |
+> **Good to know.** Price *history* charts are simulated, because Finnhub's candle endpoint is a paid feature. The **StockVision score** on the Compare page is a transparent, rule-based heuristic, not financial advice. The **Analytics** page shows illustrative sample metrics.
 
 ---
 
-## Getting Started
+## Tour
 
-### Prerequisites
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/compare.jpg" alt="Compare view" /><br /><sub><b>Compare</b>: rebased performance and a metrics table for up to three stocks.</sub></td>
+    <td width="50%"><img src="docs/screenshots/heatmap.jpg" alt="Market heatmap" /><br /><sub><b>Heatmap</b>: tile size is market cap, colour is today's move.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/screener.jpg" alt="Stock screener" /><br /><sub><b>Screener</b>: filter and sort the whole universe.</sub></td>
+    <td width="50%"><img src="docs/screenshots/command-palette.jpg" alt="Command palette" /><br /><sub><b>Command palette</b>: <kbd>Ctrl/⌘ K</kbd> from anywhere.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/screenshots/login.jpg" alt="Login page with Google sign-in" width="75%" /><br /><sub><b>Sign in</b>: email and password, or Continue with Google.</sub></td>
+  </tr>
+</table>
 
-- Node.js ≥ 18.x
-- Python ≥ 3.11
-- pip
-- A Finnhub API key (free tier available at [finnhub.io](https://finnhub.io))
+---
 
-### Clone the Repository
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser
+        UI["React SPA<br/>(Vite, Tailwind, Recharts)"]
+        SW["Service worker<br/>(push)"]
+    end
+
+    subgraph Vercel
+        CDN["Static hosting<br/>+ /api rewrite"]
+    end
+
+    subgraph Render
+        API["Flask API<br/>JWT cookies, rate limits, TTL cache"]
+    end
+
+    DB[("Turso<br/>libSQL over HTTPS")]
+    FH["Finnhub<br/>quotes, fundamentals"]
+    CG["CoinGecko<br/>crypto markets"]
+    FB["Firebase<br/>Auth + Cloud Messaging"]
+    CRON["cron-job.org<br/>every 5 min"]
+
+    UI --> CDN
+    CDN -- "/api/*" --> API
+    API --> DB
+    API --> FH
+    API --> CG
+    UI -- "Google popup" --> FB
+    UI -- "ID token" --> API
+    API -- "verify token<br/>send push" --> FB
+    FB -. push .-> SW
+    CRON -- "POST /api/alerts/check" --> API
+```
+
+**Sign-in with Google.** The browser opens the Firebase popup and gets an ID token. It sends the token to `POST /api/auth/google`, and the server verifies the signature, audience and issuer. It then issues the same httpOnly session cookie used for password login, and the Firebase client session is signed out immediately. There is only ever one session system to reason about.
+
+**Alerts.** A free cron job calls `POST /api/alerts/check` every 5 minutes, protected by a shared secret. The server compares live quotes with every active alert, marks the ones that fired, and sends a push through the FCM HTTP v1 API. Because Render's free tier sleeps, the cron ping also keeps the API awake.
+
+**Database.** Turso's official Python driver is a native extension that crashed on Render's free instances. StockVision ships its own small pure-Python driver and SQLAlchemy dialect ([`backend/libsql_http.py`](backend/libsql_http.py)) that talks to Turso over HTTPS, so there is nothing native to break. It is tested against a fake Turso server in CI-style unit tests.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 18, Vite 5, Tailwind CSS 3, Framer Motion, Recharts, Axios, React Router 6, react-hot-toast, lucide-react |
+| **Backend** | Python 3.11, Flask 3, SQLAlchemy 2, Flask-JWT-Extended, Flask-Bcrypt, Flask-Limiter, Flask-CORS, Gunicorn |
+| **Data** | Turso (libSQL) in production, SQLite locally. Finnhub and CoinGecko with server-side TTL caching. |
+| **Identity & push** | Firebase Authentication (Google) and Firebase Cloud Messaging (web push), loaded lazily so the base bundle stays small |
+| **Hosting** | Vercel (frontend + `/api` rewrite), Render (API), cron-job.org (scheduler) |
+
+---
+
+## Quick start
+
+**Requirements:** Node 18+, Python 3.11+, and a free [Finnhub API key](https://finnhub.io) (optional: without it the app runs on demo data).
 
 ```bash
 git clone https://github.com/TECH-SUGATA/live-stock-market-dashboard.git
 cd live-stock-market-dashboard
 ```
 
-### Backend Setup
+**Backend** (http://localhost:5000):
 
 ```bash
-# Navigate to the backend directory
 cd backend
-
-# Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate       # macOS/Linux
-venv\Scripts\activate          # Windows
-
-# Install dependencies
+python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Initialize the database
-flask db init
-flask db migrate -m "Initial migration"
-flask db upgrade
-
-# Start the development server
-flask run --port 5000
+cp ../.env.example .env                              # then edit the values
+python app.py                                        # tables are created automatically
 ```
 
-### Frontend Setup
+**Frontend** (http://localhost:5173):
 
 ```bash
-# Navigate to the frontend directory
 cd frontend
-
-# Install dependencies
 npm install
-
-# Start the development server
-npm run dev
+npm run dev                                          # proxies /api to localhost:5000
 ```
 
-The application will be available at `http://localhost:5173`.
+Sign up, then press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>.
 
 ---
 
-## Environment Variables
+## Configuration
 
-### Backend — `.env`
+Everything beyond the basics is **optional**. When a feature's settings are missing, its buttons are hidden and the rest of the app works unchanged.
 
-```env
-# Flask
-FLASK_ENV=development
-SECRET_KEY=your_secret_key_here
+### Backend (Render or `backend/.env`)
 
-# JWT
-JWT_SECRET_KEY=your_jwt_secret_here
-JWT_ACCESS_TOKEN_EXPIRES=3600
+| Variable | Required | Purpose |
+|---|:---:|---|
+| `SECRET_KEY`, `JWT_SECRET_KEY` | ✅ | Long random strings for signing sessions. |
+| `FRONTEND_URL` | ✅ | Your frontend origin, used for the CORS allowlist. |
+| `FLASK_ENV` | | `production` enables secure cookies. |
+| `FINNHUB_API_KEY` | | Live quotes and fundamentals. Without it, the app shows demo data. |
+| `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | | Hosted database. When unset, the API uses a local SQLite file (`DATABASE_URL`). |
+| `FIREBASE_PROJECT_ID` | | Enables Google sign-in (server-side token verification). |
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | | Enables push notifications. Paste the service-account JSON on one line and treat it like a password. |
+| `CRON_SECRET` | | Shared secret for `/api/alerts/check`. |
+| `COOKIE_SAMESITE`, `RATELIMIT_STORAGE_URI` | | Advanced: cookie policy, and a Redis URI for rate limits across processes. |
 
-# External APIs
-FINNHUB_API_KEY=your_finnhub_api_key_here
+### Frontend (Vercel or `frontend/.env.local`)
 
-# Database
-DATABASE_URL=sqlite:///stockvision.db
-```
+All values are **public** Firebase web-app settings from *Project settings → Your apps*.
 
-### Frontend — `.env.local`
+| Variable | Purpose |
+|---|---|
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID` | Google sign-in |
+| `VITE_FIREBASE_VAPID_KEY` | Web push (Cloud Messaging → Web Push certificates) |
 
-```env
-VITE_API_BASE_URL=http://localhost:5000/api
-VITE_FINNHUB_API_KEY=your_finnhub_api_key_here
-```
-
-> **Note:** Never commit `.env` files. Add them to `.gitignore` before initializing version control.
+> Vite bakes `VITE_*` values in at build time, so redeploy after changing them. Never commit `.env` files or the Firebase service-account key.
 
 ---
 
-## API Reference
+## Deploy
 
-All backend routes are prefixed with `/api`. Protected routes require a valid `Authorization: Bearer <token>` header.
+1. **Database (Turso).** Create a database, then copy its URL and an auth token. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Render.
+2. **API (Render).** New web service from this repo, root `backend`. Build command `pip install -r requirements.txt`, start command `gunicorn app:app`. Add the backend variables above.
+3. **Frontend (Vercel).** Import the repo with root `frontend`. The included `vercel.json` rewrites `/api/*` to your Render service. Add the `VITE_FIREBASE_*` variables.
+4. **Google sign-in.** In Firebase, enable the Google provider and add your Vercel domain under *Authentication → Settings → Authorised domains*.
+5. **Scheduled alert check.** Create a free [cron-job.org](https://cron-job.org) job, every 5 minutes: `POST https://<your-api>/api/alerts/check` with the header `X-Cron-Secret: <CRON_SECRET>`.
 
-### Authentication
+---
 
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Public | Create a new user account |
-| `POST` | `/api/auth/login` | Public | Authenticate and receive JWT |
-| `GET` | `/api/auth/me` | Protected | Retrieve authenticated user profile |
-| `POST` | `/api/auth/logout` | Protected | Invalidate active session |
+## API reference
 
-### Stock Data
+All routes live under `/api`. Sessions use httpOnly JWT cookies. State-changing requests send the CSRF token from the `csrf_access_token` cookie in an `X-CSRF-TOKEN` header, and the bundled client does this automatically.
 
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/stocks/quote/:symbol` | Protected | Fetch live quote for a symbol |
-| `GET` | `/api/stocks/profile/:symbol` | Protected | Company profile and metadata |
-| `GET` | `/api/stocks/candles/:symbol` | Protected | OHLCV candlestick history |
-| `GET` | `/api/stocks/search` | Protected | Symbol and name autocomplete |
-| `GET` | `/api/stocks/movers` | Protected | Top gainers and losers |
+| Area | Method and path | Auth | Description |
+|---|---|:---:|---|
+| Health | `GET /health` | – | Liveness check |
+| Auth | `POST /auth/register` | – | Create an account |
+| | `POST /auth/login` | – | Log in with email and password |
+| | `POST /auth/google` | – | Exchange a Firebase ID token for a session |
+| | `GET /auth/config` | – | Which optional features are enabled |
+| | `GET`, `PUT /auth/me` | 🔒 | Read or update your profile |
+| | `POST /auth/change-password` | 🔒 | Change your password |
+| | `POST /auth/logout` | 🔒 | End the session |
+| Market | `GET /stocks/quotes` | 🔒 | Batched live quotes (`?symbols=AAPL,MSFT`) |
+| | `GET /stocks/fundamentals` | 🔒 | Market cap, P/E, dividend yield, beta |
+| | `GET /crypto/markets` | 🔒 | Top coins with 7-day sparklines |
+| Watchlist | `GET`, `POST /watchlist`, `DELETE /watchlist/:symbol` | 🔒 | Synced watchlist |
+| Portfolio | `GET`, `POST /portfolio`, `PUT`, `DELETE /portfolio/:id` | 🔒 | Holdings |
+| Alerts | `GET`, `POST /alerts`, `DELETE /alerts/:id` | 🔒 | Price alerts |
+| | `POST /alerts/:id/trigger` | 🔒 | Mark an alert as triggered |
+| | `POST /alerts/check` | 🔑 | Evaluate all alerts (cron, `X-Cron-Secret`) |
+| Push | `POST`, `DELETE /push/register` | 🔒 | Register or remove a browser push token |
 
-### Portfolio & Watchlist
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/portfolio` | Protected | Retrieve user portfolio holdings |
-| `POST` | `/api/portfolio/add` | Protected | Add a new holding |
-| `DELETE` | `/api/portfolio/:id` | Protected | Remove a holding |
-| `GET` | `/api/watchlist` | Protected | Fetch user watchlist |
-| `POST` | `/api/watchlist/add` | Protected | Add symbol to watchlist |
-| `DELETE` | `/api/watchlist/:symbol` | Protected | Remove symbol from watchlist |
-
-### AI Recommendations
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/ai/recommend/:symbol` | Protected | Buy/Hold/Sell signal with confidence |
-| `GET` | `/api/ai/insights` | Protected | Portfolio-level AI insights |
-
-### Market Data
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/api/crypto/markets` | Protected | Top cryptocurrency rankings |
-| `GET` | `/api/news/market` | Protected | Global financial news feed |
-| `GET` | `/api/news/company/:symbol` | Protected | Company-specific news |
+🔒 session cookie required · 🔑 shared-secret header
 
 ---
 
 ## Security
 
-StockVision implements security controls aligned with standard industry practices for web applications handling financial data:
+- **Passwords** are hashed with bcrypt. Plain text is never stored or logged.
+- **Sessions** are JWTs in **httpOnly** cookies with CSRF protection (`SameSite`, plus a double-submit token). Nothing sensitive lives in `localStorage`.
+- **Google sign-in** ID tokens are verified server-side for signature, audience and issuer before any session is issued. Google-only accounts get an unusable random password hash.
+- **Rate limiting** with Flask-Limiter on authentication routes (login is limited to 5 attempts per minute, sign-up to 10 per hour).
+- **CORS** is restricted to an explicit origin allowlist, with credentials.
+- **Cron endpoint** uses a constant-time secret comparison and answers `404` on a wrong secret, so it doesn't advertise itself.
+- **Secrets** come from environment variables only. `.env` files and the service-account key must never be committed.
 
-- **Authentication:** Stateless JWT tokens signed with HS256, with configurable expiry windows
-- **Password Security:** bcrypt hashing with adaptive cost factors; plaintext passwords are never stored or logged
-- **Protected Routes:** Server-side JWT validation middleware applied across all non-public endpoints
-- **CORS Policy:** Strict origin allowlist configured on the Flask server to prevent unauthorized cross-origin requests
-- **Input Validation:** All API inputs are validated and sanitized before database interaction
-- **Environment Isolation:** API keys and secrets managed exclusively via environment variables; no credentials hardcoded in source
-- **Rate Limiting:** External API usage scoped to authenticated sessions to prevent abuse
+StockVision is an educational project. It is **not** a brokerage or investment advisory service.
 
 ---
 
-## Deployment
-
-### Frontend — Vercel
+## Testing
 
 ```bash
-# Install Vercel CLI
-npm install -g vercel
-
-# Deploy from the frontend directory
-cd frontend
-vercel --prod
+cd backend
+python -m unittest -v
 ```
 
-Set environment variables in the Vercel project dashboard under **Settings → Environment Variables**.
+The suite covers Google sign-in (token verification, account linking), alerts and push, config, a database migration, and the Turso driver. The driver tests run against an in-process fake Turso server (`backend/tests/mock_turso.py`), so no network or account is needed. To run the entire suite through that fake server:
 
-### Backend — Render
-
-1. Push your backend code to a GitHub repository.
-2. Create a new **Web Service** on [Render](https://render.com).
-3. Set the **Build Command** to `pip install -r requirements.txt`.
-4. Set the **Start Command** to `gunicorn app:app`.
-5. Add all environment variables from your `.env` file under the **Environment** tab.
+```bash
+python tests/mock_turso.py 8099 tok &
+TEST_DATABASE_URL="sqlite+libsqlhttp://127.0.0.1:8099/?scheme=http&auth_token=tok" python -m unittest
+```
 
 ---
 
-## Engineering Highlights
+## Project structure
 
-- **Decoupled Architecture:** Frontend and backend are independently deployable services communicating over a versioned REST contract, enabling separate CI/CD pipelines and scaling strategies.
-- **Custom AI Engine:** The recommendation system aggregates price momentum, volume trend, and historical volatility into a weighted scoring model — producing confidence-graded signals without reliance on third-party ML APIs.
-- **Token-Secured Data Access:** Every user data operation is scoped to the authenticated identity via JWT claims, ensuring strict data isolation between accounts.
-- **Real-Time Data Pipeline:** Finnhub API responses are proxied through the Flask backend, enabling server-side caching, rate-limit management, and response normalization before delivery to the client.
-- **Responsive Chart System:** Recharts components are configured with dynamic dimensions and responsive containers, maintaining data fidelity across screen sizes without layout breakage.
-- **Glassmorphism Design System:** A consistent visual language built with Tailwind utility classes and custom CSS variables — translating across both dark and light themes without duplication.
-
----
-
-## Scalability Roadmap Considerations
-
-The current SQLite + single-server deployment is architected to evolve along the following axis:
-
-| Current | Production Scale Path |
-|---|---|
-| SQLite | PostgreSQL or PlanetScale (MySQL-compatible) |
-| Single Flask server | Flask behind Gunicorn + Nginx, or migration to FastAPI |
-| Synchronous API calls | Async task queue via Celery + Redis for background data refresh |
-| Static recommendation engine | Integration with ML model serving (e.g., scikit-learn, ONNX runtime) |
-| Client-side state management | Redux Toolkit or Zustand for complex cross-component state |
-| Manual deployments | GitHub Actions CI/CD with automated test coverage gates |
-
----
-
-## Future Roadmap
-
-- **Options Flow Tracker** — Unusual options activity scanner with real-time alerts
-- **Earnings Calendar** — Company earnings date tracking with consensus estimate display
-- **Paper Trading Simulator** — Risk-free trade execution sandbox with P&L tracking
-- **Social Sentiment Analysis** — Reddit/Twitter/X signal aggregation per ticker
-- **Mobile Applications** — React Native iOS and Android clients with biometric authentication
-- **Webhooks & Alerts** — Price threshold and signal-change notifications via email and push
-- **Multi-Currency Support** — Localized display for international market data
-- **Advanced Charting** — Technical indicator overlays (RSI, MACD, Bollinger Bands)
+```
+.
+├── backend/
+│   ├── app.py              # app factory, blueprints, light auto-migration
+│   ├── config.py           # env-driven config (Turso, Firebase, cookies)
+│   ├── libsql_http.py      # pure-Python Turso driver + SQLAlchemy dialect
+│   ├── models/             # User, Holding, WatchlistItem, Alert, Notification, PushToken
+│   ├── routes/             # auth, stocks, crypto, watchlist, portfolio, alerts, push
+│   ├── services/firebase.py# ID-token verification and FCM push
+│   └── tests/
+├── frontend/
+│   ├── public/             # favicon, firebase-messaging-sw.js
+│   ├── vercel.json         # /api rewrite to Render
+│   └── src/
+│       ├── pages/          # Dashboard, Compare, Screener, Heatmap, Alerts, Crypto, ...
+│       ├── components/     # CommandPalette, Sidebar, MarketTicker, GoogleButton, ui
+│       ├── hooks/          # useStockData (live quotes with demo fallback)
+│       ├── context/        # AuthContext
+│       └── services/       # api (axios), firebase (lazy SDK)
+└── docs/screenshots/
+```
 
 ---
 
-## Contributing
+## Roadmap
 
-Contributions are welcome and encouraged. To maintain code quality and consistency:
+- [x] Compare, screener, heatmap and command palette
+- [x] Crypto markets
+- [x] Google sign-in and cross-device sync
+- [x] Server-side alerts with web push
+- [x] Hosted database that survives deploys
+- [ ] Real price history (needs a paid candles provider)
+- [ ] Earnings calendar
+- [ ] Technical indicators (RSI, MACD, Bollinger Bands)
+- [ ] Email alerts
+- [ ] Light theme
+- [ ] Paper-trading simulator
 
-1. **Fork** the repository and create a feature branch from `main`:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-2. **Follow existing conventions** — component naming, API route structure, and Tailwind class ordering patterns.
-
-3. **Write meaningful commits** using [Conventional Commits](https://www.conventionalcommits.org/) syntax:
-   ```
-   feat: add price alert notification system
-   fix: resolve candlestick chart timezone offset
-   refactor: extract recommendation engine to standalone module
-   ```
-
-4. **Test your changes** locally across both frontend and backend before opening a pull request.
-
-5. **Submit a pull request** with a clear description of the change, its motivation, and any relevant screenshots for UI changes.
-
-For significant feature proposals, please open an issue first to discuss approach and scope before investing implementation time.
+Ideas and pull requests are welcome. Please open an issue first for larger changes, and use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`).
 
 ---
 
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-You are free to use, modify, and distribute this software. Attribution to the original author is appreciated but not required.
-
----
-
-## About the Developer
+## Author
 
 <div align="center">
 
-### Sugata Nayak
-
-**Full-Stack Software Engineer | FinTech & AI Systems**
-
-</div>
-
-Sugata is a full-stack engineer with a focus on building data-intensive, user-centric applications at the intersection of finance and modern web technology. StockVision represents a production-grade demonstration of end-to-end engineering capability — from system architecture and backend API design to AI-driven feature development and polished frontend delivery.
-
-**Technical Focus Areas:**
-- Full-Stack Web Development (React, Python, REST APIs)
-- FinTech Platform Engineering
-- AI/ML Integration in Production Applications
-- System Design and Scalable Architecture
-
-<div align="center">
+**Sugata Nayak**<br />
+Full-stack developer, building data-heavy products at the intersection of finance and the web.
 
 [![GitHub](https://img.shields.io/badge/GitHub-TECH--SUGATA-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TECH-SUGATA)
-[![Live Demo](https://img.shields.io/badge/Live%20App-StockVision-00C896?style=for-the-badge&logo=vercel&logoColor=white)](https://live-stock-market-dashboard-app.vercel.app/)
+[![Live app](https://img.shields.io/badge/Live-StockVision-6366F1?style=for-the-badge&logo=vercel&logoColor=white)](https://live-stock-market-dashboard-app.vercel.app/)
 
-</div>
+<br />
 
----
-
-<div align="center">
-
-**StockVision** · Built by [Sugata Nayak](https://github.com/TECH-SUGATA) · MIT License
-
-*Real-time market intelligence. AI-powered decisions. Enterprise-grade engineering.*
+Released under the [MIT License](LICENSE). If StockVision helped you, a ⭐ on the repo is very welcome.
 
 </div>
