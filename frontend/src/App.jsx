@@ -5,6 +5,7 @@ import { Toaster } from 'react-hot-toast'
 import Navbar from "./components/Navbar"
 import Sidebar from "./components/Sidebar"
 import MarketTicker from './components/MarketTicker'
+import MobileNav from './components/MobileNav'
 import Dashboard from './pages/Dashboard'
 import Markets from './pages/Markets'
 import Portfolio from './pages/Portfolio'
@@ -61,6 +62,7 @@ function AppLayout() {
           </AnimatePresence>
         </main>
       </motion.div>
+      <MobileNav />
     </div>
   )
 }
