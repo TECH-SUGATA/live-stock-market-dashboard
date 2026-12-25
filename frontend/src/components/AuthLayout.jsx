@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Zap, LineChart, ShieldCheck, Sparkles } from 'lucide-react'
+import InstallButton from './InstallButton'
 
 const POINTS = [
   { icon: LineChart,   text: 'Live market data, portfolios and watchlists in one place' },
@@ -43,6 +44,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
             {children}
           </div>
           <p className="mt-6 text-center text-sm text-slate-400">{footer}</p>
+          <InstallButton />
         </motion.div>
       </main>
     </div>
