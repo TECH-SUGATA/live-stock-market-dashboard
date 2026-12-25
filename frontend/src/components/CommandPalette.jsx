@@ -62,19 +62,19 @@ export default function CommandPalette({ open, setOpen, stocks, onWatch }) {
           style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(2,4,12,0.7)', backdropFilter: 'blur(6px)', display: 'flex', justifyContent: 'center', paddingTop: '14vh' }}>
           <motion.div initial={{ opacity: 0, y: -12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -12 }}
             onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Search"
-            style={{ width: 'min(620px, 92vw)', height: 'fit-content', background: 'rgba(8,13,30,0.98)', border: '1px solid rgba(99,102,241,0.35)', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(99,102,241,0.15)', overflow: 'hidden' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderBottom: '1px solid rgba(99,102,241,0.15)' }}>
-              <Search size={18} color="#818cf8" />
+            style={{ width: 'min(620px, 92vw)', height: 'fit-content', background: 'rgba(var(--bar),0.98)', border: '1px solid rgba(var(--a),0.35)', borderRadius: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(var(--a),0.15)', overflow: 'hidden' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '14px 18px', borderBottom: '1px solid rgba(var(--a),0.15)' }}>
+              <Search size={18} color="var(--accent-soft)" />
               <input ref={inputRef} autoFocus value={q} onChange={(e) => { setQ(e.target.value); setIdx(0) }} onKeyDown={onInputKey}
                 placeholder="Search stocks, sectors or pages…"
                 style={{ flex: 1, background: 'transparent', border: 'none', outline: 'none', color: '#f1f5f9', fontFamily: 'DM Sans', fontSize: 15 }} />
-              <kbd style={{ fontSize: 11, color: '#64748b', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 6, padding: '2px 6px' }}>Esc</kbd>
+              <kbd style={{ fontSize: 11, color: '#64748b', border: '1px solid rgba(var(--a),0.25)', borderRadius: 6, padding: '2px 6px' }}>Esc</kbd>
             </div>
             <div style={{ maxHeight: 380, overflowY: 'auto', padding: 8 }}>
               {results.length === 0 && <p style={{ padding: 20, textAlign: 'center', color: '#64748b', fontSize: 13 }}>No matches for “{q}”.</p>}
               {results.map((r, i) => (
                 <div key={r.kind + (r.u?.symbol || r.p?.to)} onMouseEnter={() => setIdx(i)} onClick={() => pick(r)}
-                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10, cursor: 'pointer', background: i === idx ? 'rgba(99,102,241,0.16)' : 'transparent' }}>
+                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 12px', borderRadius: 10, cursor: 'pointer', background: i === idx ? 'rgba(var(--a),0.16)' : 'transparent' }}>
                   {r.kind === 'stock' ? (
                     <>
                       <span style={{ width: 52, fontFamily: 'DM Sans', fontWeight: 700, color: '#f1f5f9', fontSize: 14 }}>{r.u.symbol}</span>
@@ -93,7 +93,7 @@ export default function CommandPalette({ open, setOpen, stocks, onWatch }) {
                 </div>
               ))}
             </div>
-            <div style={{ display: 'flex', gap: 16, padding: '8px 16px', borderTop: '1px solid rgba(99,102,241,0.12)', fontSize: 11, color: '#64748b' }}>
+            <div style={{ display: 'flex', gap: 16, padding: '8px 16px', borderTop: '1px solid rgba(var(--a),0.12)', fontSize: 11, color: '#64748b' }}>
               <span>↑↓ navigate</span><span>↵ open / compare</span><span>Ctrl/⌘ K toggle</span>
             </div>
           </motion.div>

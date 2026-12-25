@@ -23,15 +23,15 @@ export default function Sidebar({ open, setOpen }) {
       transition={{ type: 'spring', damping: 28, stiffness: 350 }}
       style={{
         position: 'fixed', top: 0, left: 0, height: '100vh', zIndex: 50,
-        background: 'rgba(8,13,30,0.97)',
-        borderRight: '1px solid rgba(99,102,241,0.15)',
+        background: 'rgba(var(--bar),0.97)',
+        borderRight: '1px solid rgba(var(--a),0.15)',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
       }}
     >
       <div style={{ padding: '24px 20px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{
           width: 40, height: 40, borderRadius: 12, flexShrink: 0,
-          background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+          background: 'linear-gradient(135deg, var(--accent),var(--accent-2))',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
         }}>
           <Zap size={20} color="#fff" />
@@ -52,8 +52,8 @@ export default function Sidebar({ open, setOpen }) {
             style={({ isActive }) => ({
               display: 'flex', alignItems: 'center', gap: 14,
               padding: '11px 14px', borderRadius: 10, textDecoration: 'none',
-              background: isActive ? 'rgba(99,102,241,0.18)' : 'transparent',
-              color: isActive ? '#818cf8' : '#94a3b8',
+              background: isActive ? 'rgba(var(--a),0.18)' : 'transparent',
+              color: isActive ? 'var(--accent-soft)' : '#94a3b8',
               transition: 'all 0.15s',
             })}>
             <Icon size={20} style={{ flexShrink: 0 }} />
@@ -73,8 +73,8 @@ export default function Sidebar({ open, setOpen }) {
         <button onClick={() => setOpen(!open)}
           style={{
             width: '100%', padding: '10px', borderRadius: 10,
-            border: '1px solid rgba(99,102,241,0.2)',
-            background: 'rgba(99,102,241,0.08)', color: '#818cf8', cursor: 'pointer',
+            border: '1px solid rgba(var(--a),0.2)',
+            background: 'rgba(var(--a),0.08)', color: 'var(--accent-soft)', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
           {open ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}

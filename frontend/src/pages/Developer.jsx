@@ -49,13 +49,13 @@ export default function Developer() {
   return (
     <Page title="Developer" subtitle="The person and the stack behind StockVision.">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-        style={{ ...card, position: 'relative', overflow: 'hidden', padding: 32, borderColor: 'rgba(99,102,241,0.35)', background: 'linear-gradient(135deg, rgba(99,102,241,0.16), rgba(6,182,212,0.07) 60%, rgba(15,20,40,0.85))' }}>
+        style={{ ...card, position: 'relative', overflow: 'hidden', padding: 32, borderColor: 'rgba(var(--a),0.35)', background: 'linear-gradient(135deg, rgba(var(--a),0.16), rgba(6,182,212,0.07) 60%, rgba(var(--surface),0.85))' }}>
         <div style={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,58,237,0.35), transparent 70%)' }} />
         <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap', position: 'relative' }}>
           <Avatar />
           <div style={{ flex: 1, minWidth: 240 }}>
             <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 28, fontWeight: 700, color: '#f1f5f9' }}>Sugata Nayak</div>
-            <div style={{ color: '#a5b4fc', fontSize: 14, marginTop: 2 }}>Full-Stack Software Engineer · FinTech &amp; AI Systems</div>
+            <div style={{ color: 'var(--accent-soft)', fontSize: 14, marginTop: 2 }}>Full-Stack Software Engineer · FinTech &amp; AI Systems</div>
             <p style={{ color: '#94a3b8', fontSize: 13.5, marginTop: 10, maxWidth: 560, lineHeight: 1.6 }}>
               Builds data-intensive web products at the intersection of finance and modern web technology, from API design, authentication and databases to alerts, push notifications and polished, responsive interfaces. StockVision is built and shipped end to end by one developer.
             </p>
@@ -73,7 +73,7 @@ export default function Developer() {
           <motion.a key={label} href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer"
             whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}
             style={{ ...card, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 14, padding: 16 }}>
-            <span style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, background: 'rgba(var(--a),0.12)', border: '1px solid rgba(var(--a),0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Icon size={19} color={color} />
             </span>
             <span style={{ minWidth: 0, flex: 1 }}>
@@ -98,11 +98,11 @@ export default function Developer() {
         {STACK.map(({ icon: Icon, title, items }) => (
           <div key={title} style={card}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-              <span style={{ width: 34, height: 34, borderRadius: 10, background: 'rgba(99,102,241,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={17} color="#818cf8" /></span>
+              <span style={{ width: 34, height: 34, borderRadius: 10, background: 'rgba(var(--a),0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={17} color="var(--accent-soft)" /></span>
               <b style={{ color: '#f1f5f9' }}>{title}</b>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {items.map((i) => <span key={i} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', color: '#cbd5e1' }}>{i}</span>)}
+              {items.map((i) => <span key={i} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, background: 'rgba(var(--a),0.1)', border: '1px solid rgba(var(--a),0.2)', color: '#cbd5e1' }}>{i}</span>)}
             </div>
           </div>
         ))}
@@ -134,10 +134,10 @@ function Avatar() {
   const [failed, setFailed] = useState(false)
   return (
     <div style={{ position: 'relative', width: 96, height: 96, flexShrink: 0 }}>
-      <div style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'conic-gradient(from 140deg, #6366f1, #06b6d4, #8b5cf6, #6366f1)', filter: 'blur(0.3px)', boxShadow: '0 12px 40px rgba(99,102,241,0.45)' }} />
+      <div style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'conic-gradient(from 140deg, #6366f1, #06b6d4, #8b5cf6, #6366f1)', filter: 'blur(0.3px)', boxShadow: '0 12px 40px rgba(var(--a),0.45)' }} />
       <div style={{ position: 'absolute', inset: -1, borderRadius: '50%', background: '#0b1020' }} />
       {failed ? (
-        <div style={{ position: 'absolute', inset: 2, borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontSize: 32, fontWeight: 700, color: '#fff' }}>SN</div>
+        <div style={{ position: 'absolute', inset: 2, borderRadius: '50%', background: 'linear-gradient(135deg,var(--accent),var(--accent-2))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontSize: 32, fontWeight: 700, color: '#fff' }}>SN</div>
       ) : (
         <img src={AVATAR} alt="Sugata Nayak" width={96} height={96} onError={() => setFailed(true)} referrerPolicy="no-referrer"
           style={{ position: 'absolute', inset: 2, width: 92, height: 92, borderRadius: '50%', objectFit: 'cover' }} />
@@ -150,7 +150,7 @@ function btn(primary) {
   return {
     display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px', borderRadius: 10, textDecoration: 'none',
     fontFamily: 'DM Sans', fontWeight: 600, fontSize: 13, color: '#fff',
-    background: primary ? 'linear-gradient(135deg,#6366f1,#06b6d4)' : 'rgba(99,102,241,0.12)',
-    border: primary ? 'none' : '1px solid rgba(99,102,241,0.3)',
+    background: primary ? 'linear-gradient(135deg,var(--accent),var(--accent-2))' : 'rgba(var(--a),0.12)',
+    border: primary ? 'none' : '1px solid rgba(var(--a),0.3)',
   }
 }

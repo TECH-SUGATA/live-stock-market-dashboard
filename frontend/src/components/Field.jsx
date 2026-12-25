@@ -30,7 +30,7 @@ export function SubmitButton({ loading, children }) {
   return (
     <button type="submit" disabled={loading}
       className="w-full rounded-xl py-3 font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-60 transition active:scale-[0.98]"
-      style={{ background: 'linear-gradient(135deg,#6366f1,#0ea5e9)' }}>
+      style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))' }}>
       {loading && <span className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
       {children}
     </button>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TrendingUp, TrendingDown, Search } from 'lucide-react'
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts'
 
-const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
+const card = { background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.15)', borderRadius: 'var(--radius,16px)', padding: 20 }
 
 function MiniChart({ data, pos }) {
   if (!data || !data.length) return null
@@ -36,7 +36,7 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
         <div style={{ position: 'relative' }}>
           <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search symbol..."
-            style={{ background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 10, padding: '8px 12px 8px 34px', color: '#f1f5f9', fontFamily: 'DM Sans', fontSize: 13, outline: 'none', width: 200 }} />
+            style={{ background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.2)', borderRadius: 10, padding: '8px 12px 8px 34px', color: '#f1f5f9', fontFamily: 'DM Sans', fontSize: 13, outline: 'none', width: 200 }} />
         </div>
       </div>
       <div style={card}>
@@ -45,7 +45,7 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
           <thead>
             <tr>
               {['Symbol','Price','Change','Chart','Volume','High','Low'].map(h => (
-                <th key={h} className={['Volume','High','Low'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
+                <th key={h} className={['Volume','High','Low'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(var(--a),0.1)' }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -53,7 +53,7 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
             {filtered.map(s => {
               const pos = s.changePct >= 0
               return (
-                <tr key={s.symbol} style={{ borderBottom: '1px solid rgba(99,102,241,0.06)' }}>
+                <tr key={s.symbol} style={{ borderBottom: '1px solid rgba(var(--a),0.06)' }}>
                   <td className="max-md:!px-1.5" style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{s.symbol}</td>
                   <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 14, color: '#f1f5f9', fontWeight: 500 }}>${s.price.toFixed(2)}</td>
                   <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right' }}>

@@ -19,7 +19,7 @@ export default function InstallButton() {
     <div className="mt-6">
       <button type="button" onClick={onClick} aria-expanded={help}
         className="w-full flex items-center justify-center gap-2.5 rounded-xl py-3 text-sm font-semibold text-slate-100 transition hover:bg-indigo-500/10"
-        style={{ border: '1px solid rgba(99,102,241,0.35)', background: 'rgba(99,102,241,0.06)' }}>
+        style={{ border: '1px solid rgba(var(--a),0.35)', background: 'rgba(var(--a),0.06)' }}>
         <Download size={17} aria-hidden="true" /> Install app
       </button>
       {help && (

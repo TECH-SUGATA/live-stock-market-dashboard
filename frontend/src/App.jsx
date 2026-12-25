@@ -77,7 +77,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Toaster position="top-right" toastOptions={{ style: { background: 'rgba(8,13,30,0.97)', border: '1px solid rgba(99,102,241,0.25)', color: '#f1f5f9', fontSize: '13px' } }} />
+        <Toaster position="top-right" toastOptions={{ style: { background: 'rgba(var(--bar),0.97)', border: '1px solid rgba(var(--a),0.25)', color: '#f1f5f9', fontSize: '13px' } }} />
         <Routes>
           <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
           <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />

@@ -1,6 +1,6 @@
 import { TrendingUp, TrendingDown, Briefcase } from 'lucide-react'
 
-const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
+const card = { background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.15)', borderRadius: 'var(--radius,16px)', padding: 20 }
 const PRICES = { AAPL:189.3, MSFT:415.2, GOOGL:175.5, AMZN:192.1, TSLA:248.9, NVDA:875.4, META:504.2, NFLX:628.8, JPM:198.5, V:275.3 }
 
 export default function Portfolio({ portfolio = [] }) {
@@ -34,20 +34,20 @@ export default function Portfolio({ portfolio = [] }) {
       </div>
       <div style={card}>
         <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 15, color: '#f1f5f9', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Briefcase size={16} color="#6366f1" /> Holdings
+          <Briefcase size={16} color="var(--accent)" /> Holdings
         </div>
         <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               {['Symbol','Shares','Avg Cost','Price','Value','P&L','Return'].map(h => (
-                <th key={h} className={['Shares','Avg Cost','P&L'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
+                <th key={h} className={['Shares','Avg Cost','P&L'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(var(--a),0.1)' }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {enriched.map(p => (
-              <tr key={p.symbol} style={{ borderBottom: '1px solid rgba(99,102,241,0.06)' }}>
+              <tr key={p.symbol} style={{ borderBottom: '1px solid rgba(var(--a),0.06)' }}>
                 <td className="max-md:!px-1.5" style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{p.symbol}</td>
                 <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>{p.shares}</td>
                 <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>${p.avgCost.toFixed(2)}</td>

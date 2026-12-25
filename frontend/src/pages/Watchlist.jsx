@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TrendingUp, TrendingDown, Star, Trash2, Plus } from 'lucide-react'
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts'
 
-const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
+const card = { background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.15)', borderRadius: 'var(--radius,16px)', padding: 20 }
 
 import { fmtVol } from '../components/ui'
 
@@ -23,8 +23,8 @@ export default function Watchlist({ watchlist = [], stocks = [], chartData = {},
         </h1>
         <div style={{ display: 'flex', gap: 8 }}>
           <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleAdd()} placeholder="Add symbol..."
-            style={{ background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 10, padding: '8px 14px', color: '#f1f5f9', fontFamily: 'DM Sans', fontSize: 13, outline: 'none', width: 180 }} />
-          <button onClick={handleAdd} style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,#6366f1,#818cf8)', color: '#fff', cursor: 'pointer', fontFamily: 'DM Sans', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.2)', borderRadius: 10, padding: '8px 14px', color: '#f1f5f9', fontFamily: 'DM Sans', fontSize: 13, outline: 'none', width: 180 }} />
+          <button onClick={handleAdd} style={{ padding: '8px 16px', borderRadius: 10, border: 'none', background: 'linear-gradient(135deg,var(--accent),var(--accent-2))', color: '#fff', cursor: 'pointer', fontFamily: 'DM Sans', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Plus size={15} /> Add
           </button>
         </div>
@@ -61,7 +61,7 @@ export default function Watchlist({ watchlist = [], stocks = [], chartData = {},
                         </linearGradient>
                       </defs>
                       <Area type="monotone" dataKey="price" stroke={pos ? '#10b981' : '#f43f5e'} strokeWidth={2} fill={`url(#wg${s.symbol})`} dot={false} />
-                      <Tooltip contentStyle={{ background: 'rgba(8,13,30,0.95)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 8, fontFamily: 'DM Sans', fontSize: 11 }} />
+                      <Tooltip contentStyle={{ background: 'rgba(var(--bar),0.95)', border: '1px solid rgba(var(--a),0.2)', borderRadius: 8, fontFamily: 'DM Sans', fontSize: 11 }} />
                     </AreaChart>
                   </ResponsiveContainer>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontFamily: 'DM Sans', fontSize: 11, color: '#64748b' }}>

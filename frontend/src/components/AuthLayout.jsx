@@ -10,7 +10,7 @@ const POINTS = [
 
 export function Logo({ size = 40 }) {
   return (
-    <div style={{ width: size, height: size, borderRadius: size * 0.3, background: 'linear-gradient(135deg,#6366f1,#06b6d4)' }}
+    <div style={{ width: size, height: size, borderRadius: size * 0.3, background: 'linear-gradient(135deg,var(--accent),var(--accent-2))' }}
          className="flex items-center justify-center shrink-0">
       <Zap size={size * 0.5} color="#fff" />
     </div>
@@ -20,7 +20,7 @@ export function Logo({ size = 40 }) {
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="min-h-screen grid lg:grid-cols-2" style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <aside className="hidden lg:flex flex-col justify-between p-12 border-r" style={{ borderColor: 'var(--border-dim)', background: 'linear-gradient(160deg, rgba(99,102,241,0.14), rgba(6,182,212,0.06) 60%, transparent)' }}>
+      <aside className="hidden lg:flex flex-col justify-between p-12 border-r" style={{ borderColor: 'var(--border-dim)', background: 'linear-gradient(160deg, rgba(var(--a),0.14), rgba(6,182,212,0.06) 60%, transparent)' }}>
         <div className="flex items-center gap-3"><Logo /><span className="font-display text-xl font-bold">StockVision</span></div>
         <div>
           <h2 className="font-display text-4xl font-bold leading-tight">Intelligent Markets.<br />Smarter Decisions.</h2>

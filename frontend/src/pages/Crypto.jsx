@@ -67,7 +67,7 @@ export default function Crypto() {
 
   const th = (key, label, align = 'right') => (
     <th onClick={() => setSort((s) => ({ key, dir: s.key === key ? -s.dir : key === 'rank' ? 1 : -1 }))}
-      style={{ cursor: 'pointer', textAlign: align, padding: '0 12px 12px', color: sort.key === key ? '#818cf8' : '#64748b', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
+      style={{ cursor: 'pointer', textAlign: align, padding: '0 12px 12px', color: sort.key === key ? 'var(--accent-soft)' : '#64748b', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
       {label} <ArrowUpDown size={10} style={{ verticalAlign: 'middle' }} />
     </th>
   )
@@ -95,11 +95,11 @@ export default function Crypto() {
               <thead><tr>{th('rank', '#', 'left')}{th('name', 'Coin', 'left')}{th('price', 'Price')}{th('change24h', '24h')}{th('change7d', '7d')}{th('mcap', 'Market cap')}{th('volume', 'Volume 24h')}<th style={{ color: '#64748b', fontSize: 11, textAlign: 'right', paddingBottom: 12 }}>7d chart</th></tr></thead>
               <tbody>
                 {rows.map((c) => (
-                  <tr key={c.id} style={{ borderTop: '1px solid rgba(99,102,241,0.07)' }}>
+                  <tr key={c.id} style={{ borderTop: '1px solid rgba(var(--a),0.07)' }}>
                     <td style={{ padding: '10px 12px', color: '#64748b', fontSize: 13 }}>{c.rank}</td>
                     <td style={{ padding: '10px 12px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                        {c.image ? <img src={c.image} alt="" width={24} height={24} loading="lazy" style={{ borderRadius: 99 }} /> : <span style={{ width: 24, height: 24, borderRadius: 99, background: 'rgba(99,102,241,0.25)' }} />}
+                        {c.image ? <img src={c.image} alt="" width={24} height={24} loading="lazy" style={{ borderRadius: 99 }} /> : <span style={{ width: 24, height: 24, borderRadius: 99, background: 'rgba(var(--a),0.25)' }} />}
                         <b style={{ color: '#f1f5f9' }}>{c.name}</b><span style={{ color: '#64748b', fontSize: 12 }}>{c.symbol}</span>
                       </div>
                     </td>

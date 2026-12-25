@@ -20,7 +20,7 @@ export default function Screener({ stocks = [], watchlist = [], onAdd, universe 
 
   const th = (key, label, align = 'right') => (
     <th onClick={() => setSort((s) => ({ key, dir: s.key === key ? -s.dir : -1 }))}
-      style={{ cursor: 'pointer', textAlign: align, padding: '0 12px 12px', color: sort.key === key ? '#818cf8' : '#64748b', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
+      style={{ cursor: 'pointer', textAlign: align, padding: '0 12px 12px', color: sort.key === key ? 'var(--accent-soft)' : '#64748b', fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap' }}>
       {label} <ArrowUpDown size={10} style={{ verticalAlign: 'middle' }} />
     </th>
   )
@@ -56,7 +56,7 @@ export default function Screener({ stocks = [], watchlist = [], onAdd, universe 
           </tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.symbol} style={{ borderTop: '1px solid rgba(99,102,241,0.07)' }}>
+              <tr key={r.symbol} style={{ borderTop: '1px solid rgba(var(--a),0.07)' }}>
                 <td style={{ padding: '11px 12px' }}><b style={{ color: '#f1f5f9' }}>{r.symbol}</b><div style={{ fontSize: 11, color: '#64748b' }}>{r.name}</div></td>
                 <td style={{ padding: '11px 12px' }}><span style={{ fontSize: 12, color: SECTOR_COLORS[r.sector] }}>● {r.sector}</span></td>
                 <td style={{ padding: '11px 12px', textAlign: 'right', color: '#f1f5f9', fontSize: 14 }}>${r.price.toFixed(2)}</td>
@@ -66,7 +66,7 @@ export default function Screener({ stocks = [], watchlist = [], onAdd, universe 
                 <td style={{ padding: '11px 12px', textAlign: 'right', color: '#cbd5e1', fontSize: 13 }}>{r.div.toFixed(2)}%</td>
                 <td style={{ padding: '11px 12px', textAlign: 'right', color: '#cbd5e1', fontSize: 13 }}>{r.beta.toFixed(2)}</td>
                 <td style={{ padding: '11px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
-                  <button title="Compare" onClick={() => navigate(`/compare?symbols=${r.symbol}`)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#818cf8' }}><GitCompare size={16} /></button>
+                  <button title="Compare" onClick={() => navigate(`/compare?symbols=${r.symbol}`)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent-soft)' }}><GitCompare size={16} /></button>
                   <button title="Add to watchlist" onClick={() => onAdd(r.symbol)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: watchlist.includes(r.symbol) ? '#f59e0b' : '#64748b' }}><Star size={16} fill={watchlist.includes(r.symbol) ? '#f59e0b' : 'none'} /></button>
                 </td>
               </tr>

@@ -4,13 +4,21 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────────────────── */
 :root {
+  /* Theme colours. Phones override these below. */
+  --a:             99, 102, 241;
+  --surface:       15, 20, 40;
+  --bar:           8, 13, 30;
+  --accent:        #6366f1;
+  --accent-soft:   #818cf8;
+  --accent-2:      #06b6d4;
+
   --bg-void:       #04060f;
   --bg-deep:       #060a16;
   --bg-card:       rgba(8, 13, 30, 0.85);
   --bg-card-hover: rgba(12, 18, 42, 0.95);
 
-  --border-dim:    rgba(99, 102, 241, 0.12);
-  --border-mid:    rgba(99, 102, 241, 0.25);
+  --border-dim:    rgba(var(--a), 0.12);
+  --border-mid:    rgba(var(--a), 0.25);
   --border-bright: rgba(139, 92, 246, 0.5);
 
   --accent-violet: #7c3aed;
@@ -27,10 +35,30 @@
   --text-secondary:#94a3b8;
   --text-muted:    #475569;
 
-  --glow-violet: 0 0 20px rgba(124, 62, 237, 0.4), 0 0 60px rgba(99, 102, 241, 0.15);
+  --glow-violet: 0 0 20px rgba(124, 62, 237, 0.4), 0 0 60px rgba(var(--a), 0.15);
   --glow-cyan:   0 0 20px rgba(6, 182, 212, 0.4),  0 0 60px rgba(14, 165, 233, 0.15);
   --glow-profit: 0 0 15px rgba(16, 185, 129, 0.4);
   --glow-loss:   0 0 15px rgba(244, 63, 94, 0.4);
+}
+
+/* ─── Phone theme (teal, app style) ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  :root {
+    --a:           45, 212, 191;
+    --surface:     16, 32, 42;
+    --bar:         12, 26, 33;
+    --accent:      #14b8a6;
+    --accent-soft: #5eead4;
+    --accent-2:    #0891b2;
+    --accent-indigo: #14b8a6;
+    --accent-violet: #0f766e;
+    --bg-void:     #070f14;
+    --bg-deep:     #0a151b;
+    --bg-card:     rgba(16, 32, 42, 0.92);
+    --bg-card-hover: rgba(16, 32, 42, 0.96);
+    --radius:      20px;
+  }
+  html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
 }
 
 /* ─── Base Reset ─────────────────────────────────────────────────────────── */
@@ -45,7 +73,7 @@ html {
 body {
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(var(--a), 0.08) 0%, transparent 60%),
     radial-gradient(ellipse 60% 40% at 80% 100%, rgba(6, 182, 212, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 40% 30% at 50% 50%, rgba(124, 62, 237, 0.04) 0%, transparent 70%);
   color: var(--text-primary);
@@ -86,7 +114,7 @@ body::before {
 
   .glass-card:hover {
     border-color: var(--border-mid);
-    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+    box-shadow: 0 8px 32px rgba(var(--a), 0.1), inset 0 1px 0 rgba(255,255,255,0.05);
     background: var(--bg-card-hover);
   }
 
@@ -161,7 +189,7 @@ body::before {
   .btn-ghost:hover {
     border-color: var(--border-mid);
     color: var(--text-primary);
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(var(--a), 0.08);
   }
 
   /* Glow dividers */
@@ -210,7 +238,7 @@ body::before {
 
   .field:focus {
     border-color: var(--accent-indigo);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    box-shadow: 0 0 0 3px rgba(var(--a), 0.15);
   }
 
   .field::placeholder { color: var(--text-muted); }
@@ -238,8 +266,8 @@ body::before {
 }
 
 @keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.3); }
-  50%       { box-shadow: 0 0 30px rgba(99, 102, 241, 0.6), 0 0 60px rgba(99, 102, 241, 0.2); }
+  0%, 100% { box-shadow: 0 0 10px rgba(var(--a), 0.3); }
+  50%       { box-shadow: 0 0 30px rgba(var(--a), 0.6), 0 0 60px rgba(var(--a), 0.2); }
 }
 
 /* ─── Skeleton Shimmer ───────────────────────────────────────────────────── */
@@ -278,7 +306,7 @@ body::before {
 
 .recharts-cartesian-grid-horizontal line,
 .recharts-cartesian-grid-vertical line {
-  stroke: rgba(99, 102, 241, 0.07) !important;
+  stroke: rgba(var(--a), 0.07) !important;
 }
 
 /* ─── Page fade-in ───────────────────────────────────────────────────────── */

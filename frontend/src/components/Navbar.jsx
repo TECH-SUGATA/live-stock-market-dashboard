@@ -33,18 +33,18 @@ export default function Navbar({ sidebarOpen, onSearch }) {
       </div>
       <button onClick={onSearch} aria-label="Search stocks and pages"
         className="hidden sm:flex items-center gap-3 rounded-xl px-4 py-2 text-sm text-slate-400 hover:text-slate-200"
-        style={{ width: 'min(380px, 36vw)', background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.22)' }}>
+        style={{ width: 'min(380px, 36vw)', background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.22)' }}>
         <Search size={15} /> <span className="flex-1 text-left">Search or compare stocks…</span>
-        <kbd className="text-[11px] rounded px-1.5 py-0.5" style={{ border: '1px solid rgba(99,102,241,0.3)' }}>Ctrl K</kbd>
+        <kbd className="text-[11px] rounded px-1.5 py-0.5" style={{ border: '1px solid rgba(var(--a),0.3)' }}>Ctrl K</kbd>
       </button>
       <div ref={ref} className="relative">
         <button onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu}
           className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-white/5">
-          <span className="h-9 w-9 rounded-full flex items-center justify-center text-sm font-semibold" style={{ background: 'linear-gradient(135deg,#6366f1,#06b6d4)' }}>{initials}</span>
+          <span className="h-9 w-9 rounded-full flex items-center justify-center text-sm font-semibold" style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))' }}>{initials}</span>
           <ChevronDown size={16} className="text-slate-400" />
         </button>
         {menu && (
-          <div role="menu" className="absolute right-0 mt-2 w-60 rounded-xl border p-2" style={{ background: 'rgba(8,13,30,0.98)', borderColor: 'var(--border-mid)' }}>
+          <div role="menu" className="absolute right-0 mt-2 w-60 rounded-xl border p-2" style={{ background: 'rgba(var(--bar),0.98)', borderColor: 'var(--border-mid)' }}>
             <div className="px-3 py-2 border-b" style={{ borderColor: 'var(--border-dim)' }}>
               <p className="text-sm font-medium truncate">{user.name}</p>
               <p className="text-xs text-slate-400 truncate">{user.email}</p>

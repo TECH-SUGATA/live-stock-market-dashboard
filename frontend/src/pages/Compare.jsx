@@ -103,7 +103,7 @@ export default function Compare({ stocks = [], chartData = {}, universe = SAMPLE
             <Plus size={14} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Add a stock…" style={{ ...inputStyle, paddingLeft: 30, width: 200 }} />
             {matches.length > 0 && (
-              <div style={{ position: 'absolute', top: '110%', left: 0, width: 280, zIndex: 20, background: 'rgba(8,13,30,0.99)', border: '1px solid rgba(99,102,241,0.3)', borderRadius: 12, padding: 6 }}>
+              <div style={{ position: 'absolute', top: '110%', left: 0, width: 280, zIndex: 20, background: 'rgba(var(--bar),0.99)', border: '1px solid rgba(var(--a),0.3)', borderRadius: 12, padding: 6 }}>
                 {matches.map((u) => (
                   <button key={u.symbol} onClick={() => { setSelected([...selected, u.symbol]); setQ('') }}
                     style={{ display: 'flex', width: '100%', gap: 10, padding: '8px 10px', background: 'none', border: 'none', borderRadius: 8, cursor: 'pointer', color: '#e2e8f0', fontSize: 13, textAlign: 'left' }}>
@@ -117,7 +117,7 @@ export default function Compare({ stocks = [], chartData = {}, universe = SAMPLE
         <div style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
           {RANGES.map((x) => (
             <button key={x.d} onClick={() => setRange(x.d)}
-              style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid rgba(99,102,241,0.25)', cursor: 'pointer', fontSize: 12, fontWeight: 600, background: range === x.d ? 'rgba(99,102,241,0.3)' : 'transparent', color: range === x.d ? '#fff' : '#94a3b8' }}>{x.l}</button>
+              style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid rgba(var(--a),0.25)', cursor: 'pointer', fontSize: 12, fontWeight: 600, background: range === x.d ? 'rgba(var(--a),0.3)' : 'transparent', color: range === x.d ? '#fff' : '#94a3b8' }}>{x.l}</button>
           ))}
         </div>
       </div>
@@ -131,7 +131,7 @@ export default function Compare({ stocks = [], chartData = {}, universe = SAMPLE
             <div style={{ fontSize: 12, color: '#64748b', marginBottom: 12 }}>Price history is simulated (live history needs a paid data plan) — useful for comparing relative movement over the same window.</div>
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={chart}>
-                <CartesianGrid stroke="rgba(99,102,241,0.08)" vertical={false} />
+                <CartesianGrid stroke="rgba(var(--a),0.08)" vertical={false} />
                 <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} minTickGap={32} />
                 <YAxis tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} unit="%" />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v) => `${v}%`} />
@@ -158,7 +158,7 @@ export default function Compare({ stocks = [], chartData = {}, universe = SAMPLE
                 {METRICS.map((m) => {
                   const b = m.best ? best(m.get, m.best === 'max' ? 'max' : 'min') : null
                   return (
-                    <tr key={m.label} style={{ borderTop: '1px solid rgba(99,102,241,0.08)' }}>
+                    <tr key={m.label} style={{ borderTop: '1px solid rgba(var(--a),0.08)' }}>
                       <td style={{ padding: '11px 12px', color: '#94a3b8', fontSize: 13 }}>{m.label}</td>
                       {rows.map((r) => {
                         const v = m.get(r)

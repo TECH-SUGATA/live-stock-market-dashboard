@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown, DollarSign, Activity, Star } from 'lucide-react'
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 
-const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
+const card = { background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.15)', borderRadius: 'var(--radius,16px)', padding: 20 }
 
 function StatCard({ label, value, change, icon: Icon, color }) {
   const pos = change >= 0
@@ -53,14 +53,14 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
             <AreaChart data={chart}>
               <defs>
                 <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%"  stopColor="#6366f1" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0}   />
+                  <stop offset="5%"  stopColor="var(--accent)" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="var(--accent)" stopOpacity={0}   />
                 </linearGradient>
               </defs>
               <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={28} />
               <YAxis tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} domain={['auto','auto']} />
-              <Tooltip contentStyle={{ background: 'rgba(8,13,30,0.95)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 8, fontFamily: 'DM Sans', fontSize: 12 }} />
-              <Area type="monotone" dataKey="price" stroke="#6366f1" strokeWidth={2} fill="url(#grad)" />
+              <Tooltip contentStyle={{ background: 'rgba(var(--bar),0.95)', border: '1px solid rgba(var(--a),0.2)', borderRadius: 8, fontFamily: 'DM Sans', fontSize: 12 }} />
+              <Area type="monotone" dataKey="price" stroke="var(--accent)" strokeWidth={2} fill="url(#grad)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -68,14 +68,14 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
         <div style={card}>
           <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 14, color: '#10b981', marginBottom: 4 }}>Top Gainers</div>
           {gainers.map(s => (
-            <div key={s.symbol} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(99,102,241,0.08)', fontFamily: 'DM Sans', fontSize: 13 }}>
+            <div key={s.symbol} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(var(--a),0.08)', fontFamily: 'DM Sans', fontSize: 13 }}>
               <span style={{ color: '#f1f5f9', fontWeight: 600 }}>{s.symbol}</span>
               <span style={{ color: '#10b981' }}>+{s.changePct.toFixed(2)}%</span>
             </div>
           ))}
           <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 14, color: '#f43f5e', margin: '16px 0 4px' }}>Top Losers</div>
           {losers.map(s => (
-            <div key={s.symbol} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(99,102,241,0.08)', fontFamily: 'DM Sans', fontSize: 13 }}>
+            <div key={s.symbol} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid rgba(var(--a),0.08)', fontFamily: 'DM Sans', fontSize: 13 }}>
               <span style={{ color: '#f1f5f9', fontWeight: 600 }}>{s.symbol}</span>
               <span style={{ color: '#f43f5e' }}>{s.changePct.toFixed(2)}%</span>
             </div>
@@ -86,7 +86,7 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
       <div style={card}>
         <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 15, color: '#f1f5f9', marginBottom: 8 }}>All Stocks</div>
         {stocks.map(s => (
-          <div key={s.symbol} style={{ display: 'flex', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid rgba(99,102,241,0.08)' }}>
+          <div key={s.symbol} style={{ display: 'flex', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid rgba(var(--a),0.08)' }}>
             <div style={{ flex: 1 }}>
               <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 14, color: '#f1f5f9' }}>{s.symbol}</div>
               <div style={{ fontSize: 11, color: '#64748b' }}>Vol: {fmtVol(s.volume)}</div>
@@ -96,7 +96,7 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
               <div style={{ fontSize: 12, color: s.changePct >= 0 ? '#10b981' : '#f43f5e' }}>{s.changePct >= 0 ? '+' : ''}{s.changePct.toFixed(2)}%</div>
             </div>
             <button onClick={() => watchlist.includes(s.symbol) ? removeFromWatchlist(s.symbol) : addToWatchlist(s.symbol)}
-              style={{ padding: '5px 10px', borderRadius: 8, border: `1px solid ${watchlist.includes(s.symbol) ? 'rgba(245,158,11,0.4)' : 'rgba(99,102,241,0.3)'}`, background: watchlist.includes(s.symbol) ? 'rgba(245,158,11,0.1)' : 'rgba(99,102,241,0.1)', color: watchlist.includes(s.symbol) ? '#f59e0b' : '#818cf8', cursor: 'pointer', fontSize: 14 }}>
+              style={{ padding: '5px 10px', borderRadius: 8, border: `1px solid ${watchlist.includes(s.symbol) ? 'rgba(245,158,11,0.4)' : 'rgba(var(--a),0.3)'}`, background: watchlist.includes(s.symbol) ? 'rgba(245,158,11,0.1)' : 'rgba(var(--a),0.1)', color: watchlist.includes(s.symbol) ? '#f59e0b' : 'var(--accent-soft)', cursor: 'pointer', fontSize: 14 }}>
               {watchlist.includes(s.symbol) ? '★' : '☆'}
             </button>
           </div>

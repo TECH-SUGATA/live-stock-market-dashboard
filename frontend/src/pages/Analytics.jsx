@@ -1,6 +1,6 @@
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts'
 
-const card = { background: 'rgba(15,20,40,0.8)', border: '1px solid rgba(99,102,241,0.15)', borderRadius: 16, padding: 20 }
+const card = { background: 'rgba(var(--surface),0.8)', border: '1px solid rgba(var(--a),0.15)', borderRadius: 'var(--radius,16px)', padding: 20 }
 
 const SECTORS  = [{ name:'Technology',value:42,color:'#6366f1'},{name:'Finance',value:18,color:'#06b6d4'},{name:'Healthcare',value:14,color:'#10b981'},{name:'Consumer',value:12,color:'#f59e0b'},{name:'Energy',value:8,color:'#f43f5e'},{name:'Other',value:6,color:'#8b5cf6'}]
 const MONTHLY  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(m => ({ month:m, gain:+(Math.random()*8+2).toFixed(1), loss:-(+(Math.random()*4+1).toFixed(1)) }))
@@ -25,8 +25,8 @@ export default function Analytics() {
             <LineChart data={PERF}>
               <XAxis dataKey="month" tick={{ fill:'#475569', fontSize:10 }} tickLine={false} axisLine={false} />
               <YAxis tick={{ fill:'#475569', fontSize:10 }} tickLine={false} axisLine={false} />
-              <Tooltip contentStyle={{ background:'rgba(8,13,30,0.95)', border:'1px solid rgba(99,102,241,0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
-              <Line type="monotone" dataKey="portfolio" stroke="#6366f1" strokeWidth={2} dot={false} name="Portfolio" />
+              <Tooltip contentStyle={{ background:'rgba(var(--bar),0.95)', border:'1px solid rgba(var(--a),0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
+              <Line type="monotone" dataKey="portfolio" stroke="var(--accent)" strokeWidth={2} dot={false} name="Portfolio" />
               <Line type="monotone" dataKey="benchmark" stroke="#64748b" strokeWidth={2} dot={false} strokeDasharray="4 4" name="S&P 500" />
               <Legend wrapperStyle={{ fontFamily:'DM Sans', fontSize:12 }} />
             </LineChart>
@@ -39,7 +39,7 @@ export default function Analytics() {
               <Pie data={SECTORS} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value">
                 {SECTORS.map((e,i) => <Cell key={i} fill={e.color} />)}
               </Pie>
-              <Tooltip contentStyle={{ background:'rgba(8,13,30,0.95)', border:'1px solid rgba(99,102,241,0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
+              <Tooltip contentStyle={{ background:'rgba(var(--bar),0.95)', border:'1px solid rgba(var(--a),0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
               <Legend wrapperStyle={{ fontFamily:'DM Sans', fontSize:11 }} />
             </PieChart>
           </ResponsiveContainer>
@@ -51,7 +51,7 @@ export default function Analytics() {
           <BarChart data={MONTHLY}>
             <XAxis dataKey="month" tick={{ fill:'#475569', fontSize:10 }} tickLine={false} axisLine={false} />
             <YAxis tick={{ fill:'#475569', fontSize:10 }} tickLine={false} axisLine={false} />
-            <Tooltip contentStyle={{ background:'rgba(8,13,30,0.95)', border:'1px solid rgba(99,102,241,0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
+            <Tooltip contentStyle={{ background:'rgba(var(--bar),0.95)', border:'1px solid rgba(var(--a),0.2)', borderRadius:8, fontFamily:'DM Sans', fontSize:12 }} />
             <Bar dataKey="gain" fill="#10b981" radius={[4,4,0,0]} name="Gain %" />
             <Bar dataKey="loss" fill="#f43f5e" radius={[4,4,0,0]} name="Loss %" />
           </BarChart>

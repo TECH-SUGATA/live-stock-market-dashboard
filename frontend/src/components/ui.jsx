@@ -2,15 +2,15 @@ import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown } from 'lucide-react'
 
 export const card = {
-  background: 'rgba(15,20,40,0.8)',
-  border: '1px solid rgba(99,102,241,0.15)',
+  background: 'rgba(var(--surface),0.8)',
+  border: '1px solid rgba(var(--a),0.15)',
   borderRadius: 16,
   padding: 20,
 }
 
 export const tooltipStyle = {
-  background: 'rgba(8,13,30,0.95)',
-  border: '1px solid rgba(99,102,241,0.25)',
+  background: 'rgba(var(--bar),0.95)',
+  border: '1px solid rgba(var(--a),0.25)',
   borderRadius: 8,
   fontFamily: 'DM Sans',
   fontSize: 12,
@@ -43,8 +43,8 @@ export function Change({ pct, size = 13 }) {
 }
 
 export const inputStyle = {
-  background: 'rgba(15,20,40,0.8)',
-  border: '1px solid rgba(99,102,241,0.2)',
+  background: 'rgba(var(--surface),0.8)',
+  border: '1px solid rgba(var(--a),0.2)',
   borderRadius: 10,
   padding: '9px 12px',
   color: '#f1f5f9',
@@ -54,7 +54,7 @@ export const inputStyle = {
 }
 
 export const primaryBtn = {
-  background: 'linear-gradient(135deg, #6366f1, #06b6d4)',
+  background: 'linear-gradient(135deg, var(--accent),var(--accent-2))',
   border: 'none',
   borderRadius: 10,
   padding: '9px 16px',

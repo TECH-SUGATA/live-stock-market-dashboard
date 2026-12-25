@@ -70,7 +70,7 @@ export default function Alerts({ stocks = [], alerts, onAdd, onRemove }) {
   const done = alerts.filter((a) => a.triggeredAt)
 
   const Row = ({ a }) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 4px', borderTop: '1px solid rgba(99,102,241,0.08)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 4px', borderTop: '1px solid rgba(var(--a),0.08)' }}>
       {a.dir === 'above' ? <ArrowUp size={16} color="#10b981" /> : <ArrowDown size={16} color="#f43f5e" />}
       <b style={{ color: '#f1f5f9', width: 56 }}>{a.symbol}</b>
       <span style={{ color: '#94a3b8', fontSize: 13, flex: 1 }}>{a.dir} ${a.price.toFixed(2)}{quote[a.symbol] && !a.triggeredAt && <> · now ${quote[a.symbol].toFixed(2)}</>}</span>
@@ -83,7 +83,7 @@ export default function Alerts({ stocks = [], alerts, onAdd, onRemove }) {
     <Page title="Price alerts" subtitle="Get notified when a stock crosses your target. Alerts are saved to your account and follow you to any device.">
       <PushCard />
       <form onSubmit={submit} style={{ ...card, display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-        <BellRing size={20} color="#818cf8" />
+        <BellRing size={20} color="var(--accent-soft)" />
         <select value={symbol} onChange={(e) => setSymbol(e.target.value)} style={inputStyle}>{UNIVERSE.map((u) => <option key={u.symbol} value={u.symbol}>{u.symbol} — {u.name}</option>)}</select>
         <select value={dir} onChange={(e) => setDir(e.target.value)} style={inputStyle}><option value="above">goes above</option><option value="below">drops below</option></select>
         <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder={quote[symbol] ? `e.g. ${quote[symbol].toFixed(2)}` : 'Target price'} inputMode="decimal" style={{ ...inputStyle, width: 140 }} />
@@ -139,7 +139,7 @@ function PushCard() {
 
   return (
     <div style={{ ...card, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-      <Smartphone size={20} color={token ? '#10b981' : '#818cf8'} />
+      <Smartphone size={20} color={token ? '#10b981' : 'var(--accent-soft)'} />
       <div style={{ flex: 1, minWidth: 220 }}>
         <div style={{ color: '#f1f5f9', fontWeight: 600, fontSize: 14 }}>Push notifications {token ? 'are on' : ''}</div>
         <div style={{ color: '#64748b', fontSize: 12 }}>

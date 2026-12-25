@@ -26,8 +26,8 @@ const MORE = [
   { to: '/developer', icon: Code2, label: 'Developer' },
 ]
 
-const BAR_BG = 'rgba(8,13,30,0.97)'
-const BORDER = '1px solid rgba(99,102,241,0.18)'
+const BAR_BG = 'rgba(var(--bar),0.97)'
+const BORDER = '1px solid rgba(var(--a),0.18)'
 
 export function MobileHeader({ isLive, onSearch }) {
   const { user, logout } = useAuth()
@@ -52,7 +52,7 @@ export function MobileHeader({ isLive, onSearch }) {
   return (
     <header className="sticky top-0 z-40 backdrop-blur" style={{ background: BAR_BG, borderBottom: BORDER, paddingTop: 'env(safe-area-inset-top)' }}>
       <div className="flex items-center gap-2.5 px-4" style={{ height: 60 }}>
-        <span className="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg,#6366f1,#06b6d4)' }}>
+        <span className="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))' }}>
           <Zap size={18} color="#fff" aria-hidden="true" />
         </span>
         <span className="font-display font-bold text-[17px] flex-1 truncate">StockVision</span>
@@ -66,7 +66,7 @@ export function MobileHeader({ isLive, onSearch }) {
         </button>
         <div ref={ref} className="relative shrink-0">
           <button onClick={() => setMenu((m) => !m)} aria-label="Account" aria-haspopup="menu" aria-expanded={menu}
-            className="h-9 w-9 rounded-full flex items-center justify-center text-xs font-semibold" style={{ background: 'linear-gradient(135deg,#6366f1,#06b6d4)' }}>
+            className="h-9 w-9 rounded-full flex items-center justify-center text-xs font-semibold" style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))' }}>
             {initials}
           </button>
           {menu && (
@@ -88,9 +88,11 @@ export function MobileHeader({ isLive, onSearch }) {
 
 function Tab({ icon: Icon, label, active }) {
   return (
-    <span className="relative flex flex-col items-center gap-1 pt-2.5 pb-2" style={{ color: active ? '#818cf8' : '#64748b' }}>
-      {active && <span className="absolute top-0 h-[3px] w-9 rounded-b-full" style={{ background: 'linear-gradient(90deg,#6366f1,#06b6d4)' }} />}
-      <Icon size={21} aria-hidden="true" />
+    <span className="flex flex-col items-center justify-center gap-1 select-none" style={{ height: 68, color: active ? '#e8f4f4' : '#8aa3ab' }}>
+      <span className="flex h-8 w-14 items-center justify-center rounded-2xl transition-colors"
+        style={active ? { background: 'rgba(var(--a),0.18)', color: 'var(--accent-soft)' } : undefined}>
+        <Icon size={21} aria-hidden="true" />
+      </span>
       <span className="text-[11px] font-medium">{label}</span>
     </span>
   )
@@ -122,7 +124,7 @@ export function BottomNav() {
           <motion.div key="sheet" role="dialog" aria-label="More pages"
             initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }}
             className="fixed inset-x-0 z-40 rounded-t-3xl px-4 pt-3 pb-5 overflow-y-auto"
-            style={{ bottom: 'calc(64px + env(safe-area-inset-bottom))', maxHeight: '70vh', background: '#0b1124', borderTop: BORDER }}>
+            style={{ bottom: 'calc(64px + env(safe-area-inset-bottom))', maxHeight: '70vh', background: 'rgb(var(--surface))', borderTop: BORDER }}>
             <div className="flex items-center justify-between mb-3">
               <p className="font-display font-semibold">More</p>
               <button onClick={() => setOpen(false)} aria-label="Close" className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-400 active:bg-white/10">
@@ -133,8 +135,8 @@ export function BottomNav() {
               {MORE.map(({ to, icon: Icon, label }) => (
                 <NavLink key={to} to={to} onClick={() => setOpen(false)} className="flex flex-col items-center gap-2 rounded-2xl py-4"
                   style={({ isActive }) => ({
-                    background: isActive ? 'rgba(99,102,241,0.2)' : 'rgba(99,102,241,0.07)',
-                    border: BORDER, color: isActive ? '#a5b4fc' : '#cbd5e1',
+                    background: isActive ? 'rgba(var(--a),0.2)' : 'rgba(var(--a),0.07)',
+                    border: BORDER, color: isActive ? 'var(--accent-soft)' : '#cbd5e1',
                   })}>
                   <Icon size={21} aria-hidden="true" />
                   <span className="text-xs font-medium">{label}</span>
