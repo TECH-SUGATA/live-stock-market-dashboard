@@ -13,7 +13,7 @@ function StatCard({ label, value, change, icon: Icon, color }) {
           <div style={{ fontFamily: 'DM Sans', fontSize: 12, color: '#64748b', marginBottom: 6 }}>{label}</div>
           <div style={{ fontFamily: 'DM Sans', fontWeight: 700, fontSize: 22, color: '#f1f5f9' }}>{value}</div>
         </div>
-        <div style={{ width: 44, height: 44, borderRadius: 12, background: `${color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="hidden sm:flex" style={{ width: 44, height: 44, borderRadius: 12, background: `${color}18`, alignItems: 'center', justifyContent: 'center' }}>
           <Icon size={20} color={color} />
         </div>
       </div>
@@ -39,14 +39,14 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <StatCard label="Portfolio Value" value={`$${totalValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} change={pnlPct} icon={DollarSign} color="#6366f1" />
         <StatCard label="Total P&L"       value={`$${totalPnl.toFixed(2)}`} change={pnlPct} icon={TrendingUp} color="#10b981" />
         <StatCard label="Watchlist"       value={`${watchlist.length} stocks`} change={1.2} icon={Star} color="#f59e0b" />
         <StatCard label="Market Activity" value={`${stocks.filter(s => s.changePct > 0).length}/${stocks.length} up`} change={0.8} icon={Activity} color="#06b6d4" />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+      <div className="grid gap-4 md:grid-cols-[2fr_1fr] [&>*]:min-w-0">
         <div style={card}>
           <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 15, color: '#f1f5f9', marginBottom: 16 }}>{chartStock?.symbol} — Price History</div>
           <ResponsiveContainer width="100%" height={220}>
@@ -57,7 +57,7 @@ export default function Dashboard({ stocks = [], gainers = [], losers = [], watc
                   <stop offset="95%" stopColor="#6366f1" stopOpacity={0}   />
                 </linearGradient>
               </defs>
-              <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} interval={6} />
+              <XAxis dataKey="date" tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={28} />
               <YAxis tick={{ fill: '#475569', fontSize: 10 }} tickLine={false} axisLine={false} domain={['auto','auto']} />
               <Tooltip contentStyle={{ background: 'rgba(8,13,30,0.95)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 8, fontFamily: 'DM Sans', fontSize: 12 }} />
               <Area type="monotone" dataKey="price" stroke="#6366f1" strokeWidth={2} fill="url(#grad)" />

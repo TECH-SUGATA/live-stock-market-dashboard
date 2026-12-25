@@ -31,7 +31,7 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <h1 style={{ fontFamily: 'DM Sans', fontWeight: 700, fontSize: 22, color: '#f1f5f9', margin: 0 }}>Markets</h1>
         <div style={{ position: 'relative' }}>
           <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
@@ -40,11 +40,12 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
         </div>
       </div>
       <div style={card}>
+        <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               {['Symbol','Price','Change','Chart','Volume','High','Low'].map(h => (
-                <th key={h} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
+                <th key={h} className={['Volume','High','Low'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -53,22 +54,23 @@ export default function Markets({ stocks = [], loading, chartData = {} }) {
               const pos = s.changePct >= 0
               return (
                 <tr key={s.symbol} style={{ borderBottom: '1px solid rgba(99,102,241,0.06)' }}>
-                  <td style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{s.symbol}</td>
-                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 14, color: '#f1f5f9', fontWeight: 500 }}>${s.price.toFixed(2)}</td>
-                  <td style={{ padding: '12px', textAlign: 'right' }}>
+                  <td className="max-md:!px-1.5" style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{s.symbol}</td>
+                  <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 14, color: '#f1f5f9', fontWeight: 500 }}>${s.price.toFixed(2)}</td>
+                  <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: pos ? '#10b981' : '#f43f5e', fontSize: 13, fontFamily: 'DM Sans' }}>
                       {pos ? <TrendingUp size={12} /> : <TrendingDown size={12} />}{pos ? '+' : ''}{s.changePct.toFixed(2)}%
                     </span>
                   </td>
-                  <td style={{ padding: '12px', textAlign: 'right' }}><MiniChart data={chartData[s.symbol]} pos={pos} /></td>
-                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#64748b' }}>{fmtVol(s.volume)}</td>
-                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#10b981' }}>${s.high.toFixed(2)}</td>
-                  <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#f43f5e' }}>${s.low.toFixed(2)}</td>
+                  <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right' }}><MiniChart data={chartData[s.symbol]} pos={pos} /></td>
+                  <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#64748b' }}>{fmtVol(s.volume)}</td>
+                  <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#10b981' }}>${s.high.toFixed(2)}</td>
+                  <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 12, color: '#f43f5e' }}>${s.low.toFixed(2)}</td>
                 </tr>
               )
             })}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

@@ -36,32 +36,34 @@ export default function Portfolio({ portfolio = [] }) {
         <div style={{ fontFamily: 'DM Sans', fontWeight: 600, fontSize: 15, color: '#f1f5f9', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
           <Briefcase size={16} color="#6366f1" /> Holdings
         </div>
+        <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               {['Symbol','Shares','Avg Cost','Price','Value','P&L','Return'].map(h => (
-                <th key={h} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
+                <th key={h} className={['Shares','Avg Cost','P&L'].includes(h) ? 'hidden md:table-cell' : 'max-md:!px-1.5'} style={{ fontFamily: 'DM Sans', fontSize: 11, color: '#64748b', fontWeight: 600, textAlign: h === 'Symbol' ? 'left' : 'right', padding: '0 12px 12px', borderBottom: '1px solid rgba(99,102,241,0.1)' }}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {enriched.map(p => (
               <tr key={p.symbol} style={{ borderBottom: '1px solid rgba(99,102,241,0.06)' }}>
-                <td style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{p.symbol}</td>
-                <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>{p.shares}</td>
-                <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>${p.avgCost.toFixed(2)}</td>
-                <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#f1f5f9', fontWeight: 600 }}>${p.price.toFixed(2)}</td>
-                <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#f1f5f9' }}>${p.value.toFixed(2)}</td>
-                <td style={{ padding: '12px', textAlign: 'right' }}>
+                <td className="max-md:!px-1.5" style={{ padding: '12px', fontFamily: 'DM Sans', fontWeight: 700, fontSize: 14, color: '#f1f5f9' }}>{p.symbol}</td>
+                <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>{p.shares}</td>
+                <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#94a3b8' }}>${p.avgCost.toFixed(2)}</td>
+                <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#f1f5f9', fontWeight: 600 }}>${p.price.toFixed(2)}</td>
+                <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, color: '#f1f5f9' }}>${p.value.toFixed(2)}</td>
+                <td className="hidden md:table-cell" style={{ padding: '12px', textAlign: 'right' }}>
                   <span style={{ color: p.pnl >= 0 ? '#10b981' : '#f43f5e', fontSize: 13, fontFamily: 'DM Sans', display: 'flex', alignItems: 'center', gap: 3, justifyContent: 'flex-end' }}>
                     {p.pnl >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />} ${Math.abs(p.pnl).toFixed(2)}
                   </span>
                 </td>
-                <td style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, fontWeight: 600, color: +p.pnlPct >= 0 ? '#10b981' : '#f43f5e' }}>{+p.pnlPct >= 0 ? '+' : ''}{p.pnlPct}%</td>
+                <td className="max-md:!px-1.5" style={{ padding: '12px', textAlign: 'right', fontFamily: 'DM Sans', fontSize: 13, fontWeight: 600, color: +p.pnlPct >= 0 ? '#10b981' : '#f43f5e' }}>{+p.pnlPct >= 0 ? '+' : ''}{p.pnlPct}%</td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

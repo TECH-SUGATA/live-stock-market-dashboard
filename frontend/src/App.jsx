@@ -5,7 +5,6 @@ import { Toaster } from 'react-hot-toast'
 import Navbar from "./components/Navbar"
 import Sidebar from "./components/Sidebar"
 import MarketTicker from './components/MarketTicker'
-import MobileNav from './components/MobileNav'
 import Dashboard from './pages/Dashboard'
 import Markets from './pages/Markets'
 import Portfolio from './pages/Portfolio'
@@ -17,6 +16,8 @@ import Heatmap from './pages/Heatmap'
 import Alerts, { useAlerts } from './pages/Alerts'
 import Developer from './pages/Developer'
 import Crypto from './pages/Crypto'
+import { MobileHeader, BottomNav } from './components/MobileShell'
+import { useIsMobile } from './hooks/useIsMobile'
 import CommandPalette from './components/CommandPalette'
 import { useStockData } from './hooks/useStockData'
 import { AuthProvider } from './context/AuthContext'
@@ -29,21 +30,26 @@ function AppLayout() {
   const [searchOpen, setSearchOpen] = useState(false)
   const data = useStockData()
   const alerts = useAlerts(data.stocks)
+  const isMobile = useIsMobile()
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--bg-void, #080d1e)' }}>
-      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+      {!isMobile && <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />}
       <motion.div
-        animate={{ paddingLeft: sidebarOpen ? '272px' : '88px' }}
+        initial={false}
+        animate={{ paddingLeft: isMobile ? '0px' : sidebarOpen ? '272px' : '88px' }}
         transition={{ type: 'spring', damping: 28, stiffness: 350 }}
         className="min-h-screen flex flex-col"
       >
-        <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} onSearch={() => setSearchOpen(true)} />
+        {isMobile
+          ? <MobileHeader isLive={data.isLive} onSearch={() => setSearchOpen(true)} />
+          : <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} onSearch={() => setSearchOpen(true)} />}
         <CommandPalette open={searchOpen} setOpen={setSearchOpen} stocks={data.stocks} onWatch={data.addToWatchlist} />
-        <div style={{ paddingTop: '72px' }}>
+        <div style={{ paddingTop: isMobile ? 0 : '72px' }}>
           <MarketTicker stocks={data.stocks} />
         </div>
-        <main className="flex-1 px-5 py-6">
+        <main className={isMobile ? 'flex-1 min-w-0 px-4 pt-4' : 'flex-1 px-5 py-6'}
+          style={isMobile ? { paddingBottom: 'calc(88px + env(safe-area-inset-bottom))' } : undefined}>
           <AnimatePresence mode="wait">
             <Routes>
               <Route path="/" element={<Dashboard stocks={data.stocks} gainers={data.gainers} losers={data.losers} watchlist={data.watchlist} portfolio={data.portfolio} loading={data.loading} chartData={data.chartData} addToWatchlist={data.addToWatchlist} removeFromWatchlist={data.removeFromWatchlist} />} />
@@ -62,7 +68,7 @@ function AppLayout() {
           </AnimatePresence>
         </main>
       </motion.div>
-      <MobileNav />
+      {isMobile && <BottomNav />}
     </div>
   )
 }

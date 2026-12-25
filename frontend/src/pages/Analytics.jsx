@@ -18,7 +18,7 @@ export default function Analytics() {
           </div>
         ))}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <div style={card}>
           <div style={{ fontFamily:'DM Sans', fontWeight:600, fontSize:15, color:'#f1f5f9', marginBottom:16 }}>Portfolio vs Benchmark</div>
           <ResponsiveContainer width="100%" height={200}>

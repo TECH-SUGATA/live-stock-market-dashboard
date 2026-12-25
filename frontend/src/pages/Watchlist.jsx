@@ -17,7 +17,7 @@ export default function Watchlist({ watchlist = [], stocks = [], chartData = {},
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <h1 style={{ fontFamily: 'DM Sans', fontWeight: 700, fontSize: 22, color: '#f1f5f9', margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
           <Star size={20} color="#f59e0b" /> Watchlist
         </h1>
@@ -33,7 +33,7 @@ export default function Watchlist({ watchlist = [], stocks = [], chartData = {},
       {watched.length === 0
         ? <div style={{ ...card, textAlign: 'center', padding: 60, color: '#64748b', fontFamily: 'DM Sans' }}>No stocks in watchlist. Add some above!</div>
         : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: 16 }}>
             {watched.map(s => {
               const pos = s.changePct >= 0
               return (

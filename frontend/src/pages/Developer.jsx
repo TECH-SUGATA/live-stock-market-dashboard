@@ -108,7 +108,7 @@ export default function Developer() {
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16 }}>
         {HIGHLIGHTS.map(({ icon: Icon, t, d }) => (
           <div key={t} style={card}>
             <Icon size={20} color="#06b6d4" />
