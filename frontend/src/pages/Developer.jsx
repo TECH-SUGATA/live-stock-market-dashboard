@@ -1,156 +1,132 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Code2, Server, Database, ShieldCheck, Sparkles, Layers, Bell, KeyRound, Wrench, Star, Linkedin, Globe, Mail, ArrowUpRight } from 'lucide-react'
+import { Github, Linkedin, Mail, GitPullRequest, GraduationCap, BadgeCheck, Award } from 'lucide-react'
 import { Page, card } from '../components/ui'
 
-const AVATAR = 'https://avatars.githubusercontent.com/u/223021104?v=4&s=240' // GitHub profile photo; falls back to initials
-
-const LINKS = {
-  github: 'https://github.com/TECH-SUGATA',
-  linkedin: 'https://www.linkedin.com/in/sugata-nayak-343099322',
-  portfolio: 'https://tech-sugata.github.io/PORTFOLIO/',
-  email: 'mailto:sugatanayak65@gmail.com',
-  repo: 'https://github.com/TECH-SUGATA/live-stock-market-dashboard',
-  demo: 'https://live-stock-market-dashboard-app.vercel.app/',
-}
-
-const CONTACT = [
-  { icon: Linkedin, label: 'LinkedIn', value: 'sugata-nayak', href: LINKS.linkedin, color: '#38bdf8' },
-  { icon: Globe, label: 'Portfolio', value: 'tech-sugata.github.io/PORTFOLIO', href: LINKS.portfolio, color: '#a78bfa' },
-  { icon: Github, label: 'GitHub', value: 'TECH-SUGATA', href: LINKS.github, color: '#e2e8f0' },
-  { icon: Mail, label: 'Email', value: 'sugatanayak65@gmail.com', href: LINKS.email, color: '#34d399' },
-]
-
-const STATS = [
-  { v: '11', l: 'App pages' },
-  { v: '26', l: 'API endpoints' },
-  { v: '25', l: 'Backend tests' },
-  { v: '3', l: 'Live integrations' },
-]
-
-const STACK = [
-  { icon: Code2, title: 'Frontend', items: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Recharts', 'React Router'] },
-  { icon: Server, title: 'Backend', items: ['Python', 'Flask REST API', 'JWT in httpOnly cookies', 'CSRF protection', 'bcrypt', 'Rate limiting'] },
-  { icon: Database, title: 'Data', items: ['SQLAlchemy ORM', 'Turso (libSQL)', 'Finnhub', 'CoinGecko', 'Server-side caching'] },
-  { icon: KeyRound, title: 'Identity & push', items: ['Firebase Auth (Google)', 'Cloud Messaging web push', 'Service worker'] },
-  { icon: Layers, title: 'Deploy', items: ['Vercel (frontend)', 'Render (API)', 'cron-job.org (alerts)'] },
-]
+const PHOTO = 'https://avatars.githubusercontent.com/u/223021104?v=4&s=460' // GitHub profile photo; falls back to initials
 
 const HIGHLIGHTS = [
-  { icon: ShieldCheck, t: 'Secure by design', d: 'Cookie-based JWT with CSRF protection, bcrypt-hashed passwords and server-verified Google sign-in. No tokens in localStorage.' },
-  { icon: Sparkles, t: 'Insight tools', d: 'Command palette, side-by-side comparison, screener, sector heatmap and crypto markets in one terminal.' },
-  { icon: Bell, t: 'Alerts that reach you', d: 'Price alerts are checked on the server and delivered as browser push notifications, even when the tab is closed.' },
-  { icon: Layers, t: 'Decoupled architecture', d: 'Independently deployable React SPA and Flask API over a clean REST contract, with data that survives every deploy.' },
-  { icon: Wrench, t: 'Debugged in production', d: 'The official Turso driver crashed on Render, so I replaced it with a small pure-Python HTTPS driver and tested it against a fake Turso server.' },
-  { icon: Database, t: 'Honest data', d: 'Every screen labels data as Live or Demo. Simulated numbers are never presented as real market data.' },
+  { icon: GitPullRequest, text: 'GSSoC 2026 Contributor, AI/Agents Track' },
+  { icon: GraduationCap, text: 'Google Student Ambassador 2026' },
+  { icon: BadgeCheck, text: 'Microsoft Certified: Azure AI Apps and Agents Developer' },
+  { icon: Award, text: 'Oracle Certified Foundations Associate' },
 ]
 
-export default function Developer() {
+const SKILLS = ['Python', 'LLM Apps', 'Machine Learning', 'React', 'Node.js', 'FastAPI']
+
+// Keep in step with package.json and backend/requirements.txt.
+const BUILT_WITH = [
+  'JavaScript', 'React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Recharts', 'React Router', 'Axios',
+  'Python', 'Flask', 'SQLAlchemy', 'Turso (libSQL)', 'SQLite', 'JWT', 'bcrypt', 'Gunicorn',
+  'Firebase Authentication', 'Firebase Cloud Messaging', 'Finnhub API', 'CoinGecko API', 'Vercel', 'Render',
+]
+
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.45, delay },
+})
+
+const panel = { ...card, padding: 24, boxShadow: '0 10px 30px rgba(0,0,0,0.25)' }
+const hover = 'transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(var(--a),0.18)]'
+const button = 'inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:brightness-110'
+const outline = { border: '1px solid rgba(var(--a),0.45)', background: 'rgba(var(--a),0.08)', color: '#e2e8f0' }
+
+function Section({ title, delay, children }) {
   return (
-    <Page title="Developer" subtitle="The person and the stack behind StockVision.">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
-        style={{ ...card, position: 'relative', overflow: 'hidden', padding: 32, borderColor: 'rgba(var(--a),0.35)', background: 'linear-gradient(135deg, rgba(var(--a),0.16), rgba(6,182,212,0.07) 60%, rgba(var(--surface),0.85))' }}>
-        <div style={{ position: 'absolute', right: -60, top: -60, width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle, rgba(124,58,237,0.35), transparent 70%)' }} />
-        <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap', position: 'relative' }}>
-          <Avatar />
-          <div style={{ flex: 1, minWidth: 240 }}>
-            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 28, fontWeight: 700, color: '#f1f5f9' }}>Sugata Nayak</div>
-            <div style={{ color: 'var(--accent-soft)', fontSize: 14, marginTop: 2 }}>Full-Stack Software Engineer · FinTech &amp; AI Systems</div>
-            <p style={{ color: '#94a3b8', fontSize: 13.5, marginTop: 10, maxWidth: 560, lineHeight: 1.6 }}>
-              Builds data-intensive web products at the intersection of finance and modern web technology, from API design, authentication and databases to alerts, push notifications and polished, responsive interfaces. StockVision is built and shipped end to end by one developer.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a href={LINKS.linkedin} target="_blank" rel="noreferrer" style={btn(true)}><Linkedin size={16} /> Connect</a>
-            <a href={LINKS.portfolio} target="_blank" rel="noreferrer" style={btn(false)}><Globe size={16} /> Portfolio</a>
-            <a href={LINKS.repo} target="_blank" rel="noreferrer" style={btn(false)}><Star size={16} /> Star the repo</a>
-          </div>
-        </div>
-      </motion.div>
+    <motion.section {...rise(delay)}>
+      <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3">{title}</h2>
+      {children}
+    </motion.section>
+  )
+}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 16 }}>
-        {CONTACT.map(({ icon: Icon, label, value, href, color }) => (
-          <motion.a key={label} href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noreferrer"
-            whileHover={{ y: -3 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            style={{ ...card, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 14, padding: 16 }}>
-            <span style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, background: 'rgba(var(--a),0.12)', border: '1px solid rgba(var(--a),0.22)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Icon size={19} color={color} />
-            </span>
-            <span style={{ minWidth: 0, flex: 1 }}>
-              <span style={{ display: 'block', color: '#64748b', fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase' }}>{label}</span>
-              <span style={{ display: 'block', color: '#e2e8f0', fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</span>
-            </span>
-            <ArrowUpRight size={16} color="#64748b" />
-          </motion.a>
-        ))}
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16 }}>
-        {STATS.map(({ v, l }) => (
-          <div key={l} style={{ ...card, textAlign: 'center' }}>
-            <div style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: 30, fontWeight: 700, background: 'linear-gradient(135deg,#818cf8,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{v}</div>
-            <div style={{ color: '#94a3b8', fontSize: 12.5, marginTop: 2 }}>{l}</div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16 }}>
-        {STACK.map(({ icon: Icon, title, items }) => (
-          <div key={title} style={card}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-              <span style={{ width: 34, height: 34, borderRadius: 10, background: 'rgba(var(--a),0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon size={17} color="var(--accent-soft)" /></span>
-              <b style={{ color: '#f1f5f9' }}>{title}</b>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {items.map((i) => <span key={i} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, background: 'rgba(var(--a),0.1)', border: '1px solid rgba(var(--a),0.2)', color: '#cbd5e1' }}>{i}</span>)}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 16 }}>
-        {HIGHLIGHTS.map(({ icon: Icon, t, d }) => (
-          <div key={t} style={card}>
-            <Icon size={20} color="#06b6d4" />
-            <div style={{ color: '#f1f5f9', fontWeight: 600, margin: '10px 0 4px' }}>{t}</div>
-            <p style={{ color: '#94a3b8', fontSize: 13, lineHeight: 1.55 }}>{d}</p>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ ...card, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-        <div>
-          <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Found a bug or have an idea?</div>
-          <div style={{ color: '#64748b', fontSize: 13 }}>Open an issue or pull request on GitHub — contributions are welcome.</div>
-        </div>
-        <a href={`${LINKS.repo}/issues`} target="_blank" rel="noreferrer" style={btn(true)}>Open an issue</a>
-      </div>
-      <p style={{ textAlign: 'center', fontSize: 11, color: '#475569' }}>StockVision · MIT License · Quotes are live when the data provider is available and always labelled; price history is simulated. Educational project, not financial advice.</p>
-    </Page>
+function Chips({ items }) {
+  return (
+    <ul className="flex flex-wrap gap-2.5 list-none">
+      {items.map((item) => (
+        <li key={item} className="rounded-full px-4 py-2 text-[13px] text-slate-200 transition duration-200 hover:-translate-y-0.5"
+          style={{ background: 'rgba(var(--a),0.1)', border: '1px solid rgba(var(--a),0.25)' }}>
+          {item}
+        </li>
+      ))}
+    </ul>
   )
 }
 
 function Avatar() {
   const [failed, setFailed] = useState(false)
   return (
-    <div style={{ position: 'relative', width: 96, height: 96, flexShrink: 0 }}>
-      <div style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'conic-gradient(from 140deg, #6366f1, #06b6d4, #8b5cf6, #6366f1)', filter: 'blur(0.3px)', boxShadow: '0 12px 40px rgba(var(--a),0.45)' }} />
-      <div style={{ position: 'absolute', inset: -1, borderRadius: '50%', background: '#0b1020' }} />
+    <div className="shrink-0 rounded-full p-1 h-44 w-44 md:h-48 md:w-48"
+      style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))', boxShadow: '0 16px 44px rgba(var(--a),0.35)' }}>
       {failed ? (
-        <div style={{ position: 'absolute', inset: 2, borderRadius: '50%', background: 'linear-gradient(135deg,var(--accent),var(--accent-2))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Space Grotesk", sans-serif', fontSize: 32, fontWeight: 700, color: '#fff' }}>SN</div>
+        <div role="img" aria-label="Sugata Nayak" className="h-full w-full rounded-full flex items-center justify-center font-display text-5xl font-bold text-white"
+          style={{ background: 'rgb(var(--surface))' }}>SN</div>
       ) : (
-        <img src={AVATAR} alt="Sugata Nayak" width={96} height={96} onError={() => setFailed(true)} referrerPolicy="no-referrer"
-          style={{ position: 'absolute', inset: 2, width: 92, height: 92, borderRadius: '50%', objectFit: 'cover' }} />
+        <img src={PHOTO} alt="Sugata Nayak" onError={() => setFailed(true)} referrerPolicy="no-referrer"
+          className="h-full w-full rounded-full object-cover" style={{ border: '3px solid rgb(var(--surface))' }} />
       )}
     </div>
   )
 }
 
-function btn(primary) {
-  return {
-    display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px', borderRadius: 10, textDecoration: 'none',
-    fontFamily: 'DM Sans', fontWeight: 600, fontSize: 13, color: '#fff',
-    background: primary ? 'linear-gradient(135deg,var(--accent),var(--accent-2))' : 'rgba(var(--a),0.12)',
-    border: primary ? 'none' : '1px solid rgba(var(--a),0.3)',
-  }
+export default function Developer() {
+  return (
+    <Page title="Developer" subtitle="The person behind StockVision.">
+      <div className="w-full max-w-4xl mx-auto flex flex-col gap-7">
+        <motion.div {...rise(0)} style={panel} className="flex flex-col md:flex-row items-center gap-7 text-center md:text-left">
+          <Avatar />
+          <div className="min-w-0">
+            <h2 className="font-display text-3xl font-bold text-slate-100">Sugata Nayak</h2>
+            <p className="mt-1.5 text-sm font-semibold" style={{ color: 'var(--accent-soft)' }}>AI/ML Engineer · Full Stack Developer</p>
+            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+              I build intelligent, user-friendly apps that solve real problems. I'm a B.Tech CSE (AI) student at the
+              Institute of Engineering &amp; Management, Kolkata, working with LLMs, machine learning and full-stack development.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3 justify-center md:justify-start">
+              <a href="https://github.com/TECH-SUGATA" target="_blank" rel="noopener noreferrer" className={button}
+                style={{ background: 'linear-gradient(135deg,var(--accent),var(--accent-2))', color: '#fff' }}>
+                <Github size={17} aria-hidden="true" /> GitHub
+              </a>
+              <a href="https://linkedin.com/in/sugata-nayak-343099322" target="_blank" rel="noopener noreferrer" className={button} style={outline}>
+                <Linkedin size={17} aria-hidden="true" /> LinkedIn
+              </a>
+              <a href="mailto:sugatanayak65@gmail.com" className={button} style={outline}>
+                <Mail size={17} aria-hidden="true" /> Email
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        <Section title="Highlights" delay={0.1}>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            {HIGHLIGHTS.map(({ icon: Icon, text }) => (
+              <div key={text} style={panel} className={`flex items-center gap-4 ${hover}`}>
+                <span className="h-11 w-11 shrink-0 rounded-xl flex items-center justify-center" style={{ background: 'rgba(var(--a),0.14)' }}>
+                  <Icon size={21} color="var(--accent-soft)" aria-hidden="true" />
+                </span>
+                <span className="text-sm font-medium text-slate-200">{text}</span>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Core skills" delay={0.18}>
+          <Chips items={SKILLS} />
+        </Section>
+
+        <Section title="About this app" delay={0.26}>
+          <div style={panel} className="text-sm leading-relaxed text-slate-300">
+            Creator of StockVision, an app that tracks and compares stocks and crypto, with watchlists and price alerts.
+          </div>
+        </Section>
+
+        <Section title="Used to build this app" delay={0.34}>
+          <Chips items={BUILT_WITH} />
+        </Section>
+
+        <p className="text-center text-xs text-slate-500 pt-2">Designed and developed by Sugata Nayak</p>
+      </div>
+    </Page>
+  )
 }
