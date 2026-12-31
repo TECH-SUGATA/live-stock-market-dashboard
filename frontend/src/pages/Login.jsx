@@ -10,7 +10,7 @@ import { errorMessage } from '../services/api'
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/
 
 export default function Login() {
-  const { login } = useAuth()
+  const { login, googleAvailable } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [form, setForm] = useState({ email: '', password: '', remember: false })
@@ -43,7 +43,8 @@ export default function Login() {
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         {formError && <div role="alert" className="rounded-xl px-4 py-3 text-sm" style={{ background: 'rgba(244,63,94,0.12)', color: '#fda4af', border: '1px solid rgba(244,63,94,0.3)' }}>{formError}</div>}
         <Field id="email" label="Email address" type="email" autoComplete="email" inputMode="email" value={form.email} onChange={set('email')} error={errors.email} placeholder="you@example.com" />
-        <Field id="password" label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={errors.password} placeholder="Your password" />
+        <Field id="password" label="Password" type="password" autoComplete="current-password" value={form.password} onChange={set('password')} error={errors.password} placeholder="Your password"
+          right={googleAvailable && <Link to="/forgot-password" state={{ email: form.email }} className="text-sm text-indigo-400 font-medium hover:underline">Forgot password?</Link>} />
         <label className="flex items-center gap-2.5 text-sm text-slate-300 select-none">
           <input type="checkbox" checked={form.remember} onChange={set('remember')} className="h-4 w-4 accent-indigo-500" />
           Keep me signed in for 30 days

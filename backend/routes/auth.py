@@ -1,5 +1,6 @@
 import re
 import secrets
+import time
 from datetime import timedelta
 
 from flask import Blueprint, jsonify, request
@@ -119,6 +120,35 @@ def google_login():
                 db.session.add(WatchlistItem(user_id=user.id, symbol=sym))
         db.session.commit()
     return _session_response(user, remember=bool(d.get("remember")))
+
+
+@auth_bp.post("/reset-password")
+@limiter.limit("5 per minute")
+def reset_password():
+    """Set a new password after the person proved they own the email (Firebase email link)."""
+    d = request.get_json(silent=True) or {}
+    token, pw = d.get("idToken"), d.get("password")
+    if not isinstance(token, str) or not token:
+        return err("Missing reset link. Request a new one.")
+    problem = password_problem(pw if isinstance(pw, str) else "")
+    if problem:
+        return err(problem)
+    try:
+        claims = verify_id_token(token)
+    except FirebaseError:
+        return err("This reset link could not be verified. Request a new one.", 401)
+    email = (claims.get("email") or "").strip().lower()
+    if not email or not claims.get("email_verified"):
+        return err("This email address is not verified.", 403)
+    # Only a fresh sign-in may change a password, not an old token.
+    if time.time() - claims.get("auth_time", 0) > 15 * 60:
+        return err("This reset link has expired. Request a new one.", 401)
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        return err("There is no StockVision account for this email. Please sign up.", 404)
+    user.password_hash = bcrypt.generate_password_hash(pw).decode("utf-8")
+    db.session.commit()
+    return jsonify({"message": "Password updated."})
 
 
 @auth_bp.get("/config")

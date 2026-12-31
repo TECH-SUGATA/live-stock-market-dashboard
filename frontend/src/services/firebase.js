@@ -45,6 +45,48 @@ export async function signInWithGoogle() {
   }
 }
 
+const RESET_EMAIL_KEY = 'stockvision-reset-email'
+
+async function getAuthInstance() {
+  const [app, auth] = await Promise.all([getApp(), import('firebase/auth')])
+  return { auth, instance: auth.getAuth(app) }
+}
+
+/** Emails a one-time link that opens /reset-password. */
+export async function sendResetLink(email) {
+  const { auth, instance } = await getAuthInstance()
+  try {
+    await auth.sendSignInLinkToEmail(instance, email, { url: `${window.location.origin}/reset-password`, handleCodeInApp: true })
+  } catch (err) {
+    if (err.code === 'auth/quota-exceeded') throw new Error('The daily limit for reset emails is reached. Please try again tomorrow.')
+    if (err.code === 'auth/operation-not-allowed') throw new Error('Password reset by email is not switched on yet.')
+    throw new Error('Could not send the email. Please try again.')
+  }
+  try { localStorage.setItem(RESET_EMAIL_KEY, email) } catch { /* the reset page asks for it instead */ }
+}
+
+export function savedResetEmail() {
+  try { return localStorage.getItem(RESET_EMAIL_KEY) || '' } catch { return '' }
+}
+
+/** Uses the emailed link once and returns the ID token that proves who owns the address. */
+export async function redeemResetLink(email) {
+  const { auth, instance } = await getAuthInstance()
+  const link = window.location.href
+  const invalid = 'This reset link is invalid, expired or already used. Request a new one.'
+  if (!auth.isSignInWithEmailLink(instance, link)) throw new Error(invalid)
+  try {
+    const result = await auth.signInWithEmailLink(instance, email, link)
+    const token = await result.user.getIdToken()
+    await auth.signOut(instance)
+    try { localStorage.removeItem(RESET_EMAIL_KEY) } catch { /* nothing to clear */ }
+    return token
+  } catch (err) {
+    if (err.code === 'auth/invalid-email') throw new Error('Enter the same email address the link was sent to.')
+    throw new Error(invalid)
+  }
+}
+
 export function pushSupported() {
   return typeof window !== 'undefined' && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window
 }

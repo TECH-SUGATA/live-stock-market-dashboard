@@ -6,6 +6,7 @@ sqlite+libsqlhttp:// URL pointing at tests/mock_turso.py to exercise the Turso d
 import os
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -15,7 +16,7 @@ os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", f"sqlite:///{_tmp}/t
 os.environ.pop("TURSO_DATABASE_URL", None)
 
 from app import create_app  # noqa: E402
-from extensions import db  # noqa: E402
+from extensions import db, limiter  # noqa: E402
 from models import Alert, Notification, PushToken, User, WatchlistItem  # noqa: E402
 from services.firebase import FirebaseError  # noqa: E402
 
@@ -42,6 +43,39 @@ class Base(unittest.TestCase):
     def csrf(self, client=None):
         cookie = (client or self.c).get_cookie("csrf_access_token")
         return {"X-CSRF-TOKEN": cookie.value}
+
+
+class ResetPassword(Base):
+    def setUp(self):
+        super().setUp()
+        with self.app.app_context():
+            limiter.reset()
+        self.c.post("/api/auth/register", json={"name": "Ada", "email": "ada@example.com", "password": "oldpass123"})
+
+    def reset(self, password="newpass123", **claims):
+        claims = {**CLAIMS, "auth_time": time.time(), **claims}
+        with mock.patch("routes.auth.verify_id_token", return_value=claims):
+            return self.app.test_client().post("/api/auth/reset-password", json={"idToken": "x", "password": password})
+
+    def login(self, password):
+        return self.app.test_client().post("/api/auth/login", json={"email": "ada@example.com", "password": password})
+
+    def test_changes_password(self):
+        self.assertEqual(self.reset().status_code, 200)
+        self.assertEqual(self.login("newpass123").status_code, 200)
+        self.assertEqual(self.login("oldpass123").status_code, 401)
+
+    def test_refuses_unverified_stale_weak_and_unknown(self):
+        self.assertEqual(self.reset(email_verified=False).status_code, 403)
+        self.assertEqual(self.reset(auth_time=time.time() - 3600).status_code, 401)
+        self.assertEqual(self.reset(password="short").status_code, 400)
+        self.assertEqual(self.reset(email="nobody@example.com").status_code, 404)
+        self.assertEqual(self.login("oldpass123").status_code, 200)
+
+    def test_bad_token(self):
+        with mock.patch("routes.auth.verify_id_token", side_effect=FirebaseError("bad")):
+            r = self.c.post("/api/auth/reset-password", json={"idToken": "x", "password": "newpass123"})
+        self.assertEqual(r.status_code, 401)
 
 
 class GoogleLogin(Base):
