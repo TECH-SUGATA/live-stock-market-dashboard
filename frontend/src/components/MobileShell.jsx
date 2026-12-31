@@ -31,7 +31,7 @@ const LINKS = [
 ]
 
 // Colours of the More panel.
-const SHEET = { bg: '#141b22', tile: '#1c252b', line: '#2c4544', icon: '#6fd3c0', text: '#eef4f8', hint: '#a3acbb', danger: '#f29bb0' }
+const SHEET = { bg: 'rgb(var(--bar))', tile: 'rgb(var(--surface))', line: 'rgba(var(--a),0.22)', icon: 'var(--accent-soft)', text: 'var(--text-primary)', hint: 'var(--text-secondary)', danger: 'var(--loss)' }
 
 const BAR_BG = 'rgba(var(--bar),0.97)'
 const BORDER = '1px solid rgba(var(--a),0.18)'
