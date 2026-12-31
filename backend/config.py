@@ -43,6 +43,7 @@ class Config:
     FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY", "")
     FINNHUB_BASE_URL = "https://finnhub.io/api/v1"
     COINGECKO_BASE_URL = "https://api.coingecko.com/api/v3"
+    COINGECKO_API_KEY = os.getenv("COINGECKO_API_KEY", "").strip()
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 
     # Firebase (Google sign-in + web push). All optional: when unset, the

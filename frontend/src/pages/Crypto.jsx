@@ -6,7 +6,34 @@ import { Page, Change, DataBadge, card, inputStyle } from '../components/ui'
 
 const REFRESH_MS = 60000
 
-// Used only when the backend / CoinGecko is unreachable.
+const SAVED_KEY = 'stockvision-crypto'
+const FRESH_MS = 5 * 60000
+const COINGECKO = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=25&page=1&sparkline=true&price_change_percentage=24h,7d'
+
+// Used when our server cannot answer: ask CoinGecko straight from this device.
+async function fromCoinGecko() {
+  const res = await fetch(COINGECKO, { signal: AbortSignal.timeout?.(10000) })
+  if (!res.ok) throw new Error(`CoinGecko ${res.status}`)
+  const coins = (await res.json()).map((c) => ({
+    id: c.id, symbol: c.symbol.toUpperCase(), name: c.name, image: c.image, rank: c.market_cap_rank,
+    price: c.current_price, mcap: c.market_cap, volume: c.total_volume,
+    change24h: c.price_change_percentage_24h_in_currency, change7d: c.price_change_percentage_7d_in_currency,
+    spark: (c.sparkline_in_7d?.price || []).filter((_, i) => i % 6 === 0),
+  }))
+  return { coins, updatedAt: Date.now() }
+}
+
+async function fromServer() {
+  const { data } = await api.get('/crypto/markets', { timeout: 8000 })
+  if (!data.coins?.length) throw new Error('No coins')
+  return { coins: data.coins, updatedAt: data.updatedAt || Date.now() }
+}
+
+function readSaved() {
+  try { return JSON.parse(localStorage.getItem(SAVED_KEY)) } catch { return null }
+}
+
+// Used only if no real price has ever reached this device.
 const DEMO = [
   ['BTC', 'Bitcoin', 67200, 1320e9], ['ETH', 'Ethereum', 3550, 427e9], ['USDT', 'Tether', 1, 110e9],
   ['BNB', 'BNB', 585, 87e9], ['SOL', 'Solana', 172, 79e9], ['XRP', 'XRP', 0.52, 29e9],
@@ -34,25 +61,32 @@ function Spark({ data, up }) {
 }
 
 export default function Crypto() {
-  const [coins, setCoins] = useState(null)
-  const [live, setLive] = useState(false)
+  // { coins, updatedAt }; updatedAt is null for demo prices.
+  const [market, setMarket] = useState(readSaved)
+  const coins = market?.coins
+  const updatedAt = market?.updatedAt
+  const live = Boolean(updatedAt) && Date.now() - updatedAt < FRESH_MS
   const [q, setQ] = useState('')
   const [sort, setSort] = useState({ key: 'rank', dir: 1 })
 
   useEffect(() => {
     let cancelled = false
+    let timer
     async function load() {
-      try {
-        const { data } = await api.get('/crypto/markets')
-        if (cancelled || !data.coins?.length) return
-        setCoins(data.coins); setLive(true)
-      } catch {
-        if (!cancelled) setCoins((c) => c ?? DEMO)
+      let next = await fromServer().catch(() => null)
+      if (!next || Date.now() - next.updatedAt >= FRESH_MS) next = await fromCoinGecko().catch(() => next)
+      if (cancelled) return
+      if (next) {
+        setMarket((m) => (m?.updatedAt > next.updatedAt ? m : next))
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)) } catch { /* storage blocked: nothing saved */ }
+      } else {
+        setMarket((m) => (m ? { ...m } : { coins: DEMO, updatedAt: null })) // re-render so the badge ages
       }
+      const fresh = next && Date.now() - next.updatedAt < FRESH_MS
+      timer = setTimeout(load, fresh ? REFRESH_MS : 20000) // retry sooner while not current
     }
     load()
-    const t = setInterval(load, REFRESH_MS)
-    return () => { cancelled = true; clearInterval(t) }
+    return () => { cancelled = true; clearTimeout(timer) }
   }, [])
 
   const rows = useMemo(() => {
@@ -75,7 +109,9 @@ export default function Crypto() {
   return (
     <Page title="Crypto" subtitle="Top coins by market cap with 7-day trend."
       actions={<div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-        <DataBadge live={live} />
+        {updatedAt && !live
+          ? <span style={{ fontSize: 11, fontWeight: 600, color: '#f59e0b', whiteSpace: 'nowrap' }}>Saved prices</span>
+          : <DataBadge live={live} />}
         <div style={{ position: 'relative' }}>
           <Search size={14} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search coins…" style={{ ...inputStyle, paddingLeft: 32, width: 180 }} />
@@ -85,6 +121,7 @@ export default function Crypto() {
         <div style={{ ...card, textAlign: 'center', color: '#64748b', padding: 48 }}>Loading crypto markets…</div>
       ) : (
         <>
+          {updatedAt && <p style={{ fontSize: 12, color: '#64748b', marginBottom: -8 }}>Last updated {new Date(updatedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</p>}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
             <div style={card}><div style={{ fontSize: 11, color: '#64748b' }}>Top-{coins.length} market cap</div><div style={{ fontSize: 24, fontWeight: 700, color: '#f1f5f9', marginTop: 6 }}>{big(totalCap)}</div></div>
             {top[0] && <div style={card}><div style={{ fontSize: 11, color: '#64748b' }}>Best 24h</div><div style={{ fontSize: 20, fontWeight: 700, color: '#f1f5f9', marginTop: 6 }}>{top[0].symbol} <Change pct={top[0].change24h} /></div></div>}

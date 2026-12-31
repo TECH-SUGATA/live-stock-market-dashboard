@@ -17,6 +17,7 @@ os.environ.pop("TURSO_DATABASE_URL", None)
 
 from app import create_app  # noqa: E402
 from extensions import db, limiter  # noqa: E402
+from routes import market_data  # noqa: E402
 from models import Alert, Notification, PushToken, User, WatchlistItem  # noqa: E402
 from services.firebase import FirebaseError  # noqa: E402
 
@@ -98,6 +99,25 @@ class StaySignedIn(Base):
         r = c.post("/api/auth/login", json={"email": "ada@example.com", "password": "oldpass123", "remember": False})
         self.assertNotIn("Max-Age", self.cookie(r))
         self.assertEqual(c.get("/api/auth/me").headers.getlist("Set-Cookie"), [])
+
+
+class CryptoPrices(Base):
+    COIN = {"id": "bitcoin", "symbol": "btc", "name": "Bitcoin", "current_price": 1}
+
+    def test_serves_last_real_prices_when_coingecko_fails(self):
+        self.google()
+        market_data._cache.clear()
+        self.assertEqual(self.fetch(side_effect=market_data.UpstreamError("429")).status_code, 503)
+        first = self.fetch(return_value=[self.COIN])
+        market_data._cache["crypto:markets"] = (0, [self.COIN])  # expired
+        again = self.fetch(side_effect=market_data.UpstreamError("429"))
+        self.assertEqual((first.status_code, again.status_code), (200, 200))
+        self.assertEqual(again.json["coins"][0]["price"], 1)
+        self.assertEqual(again.json["updatedAt"], 0)
+
+    def fetch(self, **kwargs):
+        with mock.patch("routes.crypto.coingecko", **kwargs):
+            return self.c.get("/api/crypto/markets")
 
 
 class GoogleLogin(Base):

@@ -33,6 +33,12 @@ def cached(key, ttl, fetch):
     return value
 
 
+def last_good(key):
+    """(saved_at, value) of the latest successful fetch, however old, or None."""
+    with _lock:
+        return _cache.get(key)
+
+
 def finnhub(path, **params):
     key = current_app.config.get("FINNHUB_API_KEY")
     if not key:
@@ -49,8 +55,10 @@ def finnhub(path, **params):
 
 
 def coingecko(path, **params):
+    api_key = current_app.config.get("COINGECKO_API_KEY")  # optional free "demo" key, higher limits
+    headers = {"x-cg-demo-api-key": api_key} if api_key else {}
     try:
-        r = requests.get(f"{current_app.config['COINGECKO_BASE_URL']}{path}", params=params, timeout=8)
+        r = requests.get(f"{current_app.config['COINGECKO_BASE_URL']}{path}", params=params, headers=headers, timeout=8)
     except requests.RequestException as exc:
         raise UpstreamError("Could not reach CoinGecko.") from exc
     if not r.ok:
