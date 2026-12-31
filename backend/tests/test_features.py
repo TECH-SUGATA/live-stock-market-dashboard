@@ -78,6 +78,28 @@ class ResetPassword(Base):
         self.assertEqual(r.status_code, 401)
 
 
+class StaySignedIn(Base):
+    def setUp(self):
+        super().setUp()
+        with self.app.app_context():
+            limiter.reset()
+
+    def cookie(self, response):
+        return next(h for h in response.headers.getlist("Set-Cookie") if h.startswith("access_token_cookie="))
+
+    def test_signup_and_each_visit_keep_a_lasting_cookie(self):
+        r = self.c.post("/api/auth/register", json={"name": "Ada", "email": "ada@example.com", "password": "oldpass123"})
+        self.assertIn("Max-Age=2592000", self.cookie(r))
+        self.assertIn("Max-Age=2592000", self.cookie(self.c.get("/api/auth/me")))
+
+    def test_unticked_box_stays_a_browser_session(self):
+        self.c.post("/api/auth/register", json={"name": "Ada", "email": "ada@example.com", "password": "oldpass123"})
+        c = self.app.test_client()
+        r = c.post("/api/auth/login", json={"email": "ada@example.com", "password": "oldpass123", "remember": False})
+        self.assertNotIn("Max-Age", self.cookie(r))
+        self.assertEqual(c.get("/api/auth/me").headers.getlist("Set-Cookie"), [])
+
+
 class GoogleLogin(Base):
     def test_creates_account_session_and_default_watchlist(self):
         r = self.google()

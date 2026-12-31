@@ -12,11 +12,21 @@ export function AuthProvider({ children }) {
 
   // Restore the session from the httpOnly cookie on first load.
   useEffect(() => {
-    api.get('/auth/me')
-      .then((r) => setUser(r.data.user))
-      .catch(() => setUser(null))
-      .finally(() => setChecking(false))
+    let stopped = false
+    let timer
+    // Only a 401 means "signed out". A sleeping server (timeout, 502, no reply) is
+    // retried, so people are not sent to the login page while it wakes up.
+    const restore = (attempt) => api.get('/auth/me')
+      .then((r) => { if (!stopped) { setUser(r.data.user); setChecking(false) } })
+      .catch((err) => {
+        if (stopped) return
+        const status = err.response?.status
+        if ((!status || status >= 500) && attempt < 5) timer = setTimeout(() => restore(attempt + 1), 3000)
+        else { setUser(null); setChecking(false) }
+      })
+    restore(0)
     api.get('/auth/config').then((r) => setFeatures(r.data)).catch(() => {})
+    return () => { stopped = true; clearTimeout(timer) }
   }, [])
 
   const login = useCallback(async (email, password, remember) => {

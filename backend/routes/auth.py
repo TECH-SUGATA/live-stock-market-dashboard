@@ -4,7 +4,7 @@ import time
 from datetime import timedelta
 
 from flask import Blueprint, jsonify, request
-from flask_jwt_extended import (create_access_token, get_jwt_identity, jwt_required,
+from flask_jwt_extended import (create_access_token, get_jwt, get_jwt_identity, jwt_required,
                                 set_access_cookies, unset_jwt_cookies)
 
 from extensions import bcrypt, db, limiter
@@ -40,7 +40,8 @@ def _seed_watchlist(user):
 
 def _session_response(user, remember, status=200):
     ttl = timedelta(days=30) if remember else timedelta(days=1)
-    token = create_access_token(identity=str(user.id), expires_delta=ttl)
+    token = create_access_token(identity=str(user.id), expires_delta=ttl,
+                                additional_claims={"remember": remember})
     resp = jsonify({"user": user.to_dict()})
     resp.status_code = status
     # Without max_age the cookie is a browser-session cookie (cleared on close).
@@ -69,7 +70,7 @@ def register():
     db.session.add(user)
     db.session.commit()
     _seed_watchlist(user)
-    return _session_response(user, remember=False, status=201)
+    return _session_response(user, remember=True, status=201)
 
 
 @auth_bp.post("/login")
@@ -82,7 +83,7 @@ def login():
     # Same message for unknown email and wrong password (no account enumeration).
     if not user or not bcrypt.check_password_hash(user.password_hash, pw):
         return err("Invalid email or password.", 401)
-    return _session_response(user, remember=bool(d.get("remember")))
+    return _session_response(user, remember=bool(d.get("remember", True)))
 
 
 @auth_bp.post("/google")
@@ -119,7 +120,7 @@ def google_login():
             for sym in DEFAULT_WATCHLIST:
                 db.session.add(WatchlistItem(user_id=user.id, symbol=sym))
         db.session.commit()
-    return _session_response(user, remember=bool(d.get("remember")))
+    return _session_response(user, remember=bool(d.get("remember", True)))
 
 
 @auth_bp.post("/reset-password")
@@ -171,6 +172,9 @@ def me():
     user = db.session.get(User, int(get_jwt_identity()))
     if not user:
         return err("Account not found.", 401)
+    # Each visit restarts the 30 days, so people who use the app stay signed in.
+    if get_jwt().get("remember"):
+        return _session_response(user, remember=True)
     return jsonify({"user": user.to_dict()})
 
 
