@@ -59,10 +59,16 @@ export async function sendResetLink(email) {
     await auth.sendSignInLinkToEmail(instance, email, { url: `${window.location.origin}/reset-password`, handleCodeInApp: true })
   } catch (err) {
     if (err.code === 'auth/quota-exceeded') throw new Error('The daily limit for reset emails is reached. Please try again tomorrow.')
-    if (err.code === 'auth/operation-not-allowed') throw new Error('Password reset by email is not switched on yet.')
-    throw new Error('Could not send the email. Please try again.')
+    if (err.code === 'auth/operation-not-allowed') throw new Error('Reset by email is not switched on yet (Firebase: Email link sign-in). Use “Verify with Google” instead.')
+    if (err.code === 'auth/unauthorized-continue-uri') throw new Error('This website is not authorised in Firebase. Add it under Authentication → Settings → Authorised domains.')
+    throw new Error(`Could not send the email (${err.code || 'unknown error'}). Please try again.`)
   }
   try { localStorage.setItem(RESET_EMAIL_KEY, email) } catch { /* the reset page asks for it instead */ }
+}
+
+/** The email inside an ID token, for display only (the server does the real check). */
+export function tokenEmail(token) {
+  try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).email || '' } catch { return '' }
 }
 
 export function savedResetEmail() {
