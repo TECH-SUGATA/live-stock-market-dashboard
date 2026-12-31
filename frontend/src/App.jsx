@@ -15,6 +15,7 @@ import Screener from './pages/Screener'
 import Heatmap from './pages/Heatmap'
 import Alerts, { useAlerts } from './pages/Alerts'
 import Developer from './pages/Developer'
+import About from './pages/About'
 import Crypto from './pages/Crypto'
 import { MobileHeader, BottomNav } from './components/MobileShell'
 import { useIsMobile } from './hooks/useIsMobile'
@@ -62,6 +63,7 @@ function AppLayout() {
               <Route path="/heatmap" element={<Heatmap stocks={data.stocks} universe={data.universe} isLive={data.isLive} />} />
               <Route path="/alerts" element={<Alerts stocks={data.stocks} alerts={alerts.alerts} onAdd={alerts.add} onRemove={alerts.remove} />} />
               <Route path="/crypto" element={<Crypto />} />
+              <Route path="/about" element={<About />} />
               <Route path="/developer" element={<Developer />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

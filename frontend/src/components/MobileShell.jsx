@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import {
   Home, TrendingUp, GitCompare, Star, MoreHorizontal, Search, LogOut, Zap, X,
-  Bitcoin, SlidersHorizontal, LayoutGrid, BellRing, Briefcase, BarChart2, Code2,
+  Bitcoin, SlidersHorizontal, LayoutGrid, BellRing, Briefcase, BarChart2, Code2, Info, ChevronRight,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import InstallButton from './InstallButton'
@@ -23,15 +23,32 @@ const MORE = [
   { to: '/screener', icon: SlidersHorizontal, label: 'Screener' },
   { to: '/heatmap', icon: LayoutGrid, label: 'Heatmap' },
   { to: '/analytics', icon: BarChart2, label: 'Analytics' },
-  { to: '/developer', icon: Code2, label: 'Developer' },
 ]
+
+const LINKS = [
+  { to: '/about', icon: Info, label: 'About', hint: 'What this app does' },
+  { to: '/developer', icon: Code2, label: 'Developer', hint: 'Who made it' },
+]
+
+// Colours of the More panel.
+const SHEET = { bg: '#141b22', tile: '#1c252b', line: '#2c4544', icon: '#6fd3c0', text: '#eef4f8', hint: '#a3acbb', danger: '#f29bb0' }
 
 const BAR_BG = 'rgba(var(--bar),0.97)'
 const BORDER = '1px solid rgba(var(--a),0.18)'
 
-export function MobileHeader({ isLive, onSearch }) {
-  const { user, logout } = useAuth()
+function useLogout() {
+  const { logout } = useAuth()
   const navigate = useNavigate()
+  return async () => {
+    await logout()
+    toast.success('You have been logged out.')
+    navigate('/login', { replace: true })
+  }
+}
+
+export function MobileHeader({ isLive, onSearch }) {
+  const { user } = useAuth()
+  const onLogout = useLogout()
   const [menu, setMenu] = useState(false)
   const ref = useRef(null)
 
@@ -40,12 +57,6 @@ export function MobileHeader({ isLive, onSearch }) {
     document.addEventListener('pointerdown', close)
     return () => document.removeEventListener('pointerdown', close)
   }, [])
-
-  async function onLogout() {
-    await logout()
-    toast.success('You have been logged out.')
-    navigate('/login', { replace: true })
-  }
 
   const initials = user.name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase()
 
@@ -98,10 +109,24 @@ function Tab({ icon: Icon, label, active }) {
   )
 }
 
+function Row({ icon: Icon, label, hint, color = SHEET.icon, labelColor = SHEET.text }) {
+  return (
+    <span className="flex w-full items-center gap-4 px-2.5 py-3 text-left">
+      <Icon size={23} color={color} className="shrink-0" aria-hidden="true" />
+      <span className="flex-1 min-w-0">
+        <span className="block text-base font-bold leading-tight" style={{ color: labelColor }}>{label}</span>
+        <span className="block text-[13px] mt-0.5" style={{ color: SHEET.hint }}>{hint}</span>
+      </span>
+      <ChevronRight size={20} color={SHEET.hint} className="shrink-0" aria-hidden="true" />
+    </span>
+  )
+}
+
 export function BottomNav() {
+  const onLogout = useLogout()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const moreActive = open || MORE.some((m) => m.to === pathname)
+  const moreActive = open || [...MORE, ...LINKS].some((m) => m.to === pathname)
 
   useEffect(() => { setOpen(false) }, [pathname])
 
@@ -123,27 +148,35 @@ export function BottomNav() {
         {open && (
           <motion.div key="sheet" role="dialog" aria-label="More pages"
             initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }} transition={{ type: 'spring', damping: 32, stiffness: 320 }}
-            className="fixed inset-x-0 z-40 rounded-t-3xl px-4 pt-3 pb-5 overflow-y-auto"
-            style={{ bottom: 'calc(64px + env(safe-area-inset-bottom))', maxHeight: '70vh', background: 'rgb(var(--surface))', borderTop: BORDER }}>
+            className="fixed inset-x-1.5 z-[60] rounded-[32px] px-3 pt-4 pb-3 overflow-y-auto overscroll-contain"
+            style={{ bottom: 'calc(6px + env(safe-area-inset-bottom))', maxHeight: 'calc(100dvh - 24px)', background: SHEET.bg, border: `1px solid ${SHEET.line}` }}>
             <div className="flex items-center justify-between mb-3">
-              <p className="font-display font-semibold">More</p>
-              <button onClick={() => setOpen(false)} aria-label="Close" className="h-9 w-9 flex items-center justify-center rounded-lg text-slate-400 active:bg-white/10">
-                <X size={18} />
+              <p className="font-display text-2xl font-bold" style={{ color: SHEET.text }}>More</p>
+              <button onClick={() => setOpen(false)} aria-label="Close" className="h-12 w-12 flex items-center justify-center rounded-full active:bg-white/10"
+                style={{ background: SHEET.tile, border: `1px solid ${SHEET.line}`, color: SHEET.hint }}>
+                <X size={22} />
               </button>
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-3 gap-3">
               {MORE.map(({ to, icon: Icon, label }) => (
-                <NavLink key={to} to={to} onClick={() => setOpen(false)} className="flex flex-col items-center gap-2 rounded-2xl py-4"
-                  style={({ isActive }) => ({
-                    background: isActive ? 'rgba(var(--a),0.2)' : 'rgba(var(--a),0.07)',
-                    border: BORDER, color: isActive ? 'var(--accent-soft)' : '#cbd5e1',
-                  })}>
-                  <Icon size={21} aria-hidden="true" />
-                  <span className="text-xs font-medium">{label}</span>
+                <NavLink key={to} to={to} onClick={() => setOpen(false)} className="flex flex-col items-center justify-center gap-3 rounded-3xl h-[104px]"
+                  style={({ isActive }) => ({ background: SHEET.tile, border: `1px solid ${isActive ? SHEET.icon : SHEET.line}`, color: SHEET.text })}>
+                  <Icon size={28} color={SHEET.icon} aria-hidden="true" />
+                  <span className="text-sm font-bold">{label}</span>
                 </NavLink>
               ))}
+              <InstallButton tile={SHEET} />
             </div>
-            <InstallButton />
+            <div className="mt-4 pt-2" style={{ borderTop: `1px solid ${SHEET.line}` }}>
+              {LINKS.map((l) => (
+                <NavLink key={l.to} to={l.to} onClick={() => setOpen(false)} className="block rounded-2xl active:bg-white/5">
+                  <Row {...l} />
+                </NavLink>
+              ))}
+              <button type="button" onClick={onLogout} className="block w-full rounded-2xl active:bg-white/5">
+                <Row icon={LogOut} label="Log out" hint="Your data stays saved in your account" color={SHEET.danger} labelColor={SHEET.danger} />
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
