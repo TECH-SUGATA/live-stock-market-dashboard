@@ -8,7 +8,7 @@
 
 ### A premium market-intelligence dashboard for stocks and crypto
 
-Compare stocks side by side, screen the market, read the heatmap, set price alerts that reach your browser, and sign in with Google. All of it syncs across your devices.
+Compare stocks side by side, screen the market, read the heatmap, set price alerts that reach your browser, sign in with Google and install it on your phone like an app. All of it syncs across your devices.
 
 <br />
 
@@ -41,7 +41,7 @@ Compare stocks side by side, screen the market, read the heatmap, set price aler
 
 ## Contents
 
-[Why StockVision](#why-stockvision) · [Features](#features) · [Tour](#tour) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Configuration](#configuration) · [Deploy](#deploy) · [API](#api-reference) · [Security](#security) · [Testing](#testing) · [Roadmap](#roadmap) · [Author](#author)
+[Why StockVision](#why-stockvision) · [Features](#features) · [Tour](#tour) · [On your phone](#on-your-phone) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Configuration](#configuration) · [Deploy](#deploy) · [API](#api-reference) · [Security](#security) · [Testing](#testing) · [Roadmap](#roadmap) · [Author](#author)
 
 ---
 
@@ -49,7 +49,7 @@ Compare stocks side by side, screen the market, read the heatmap, set price aler
 
 Most hobby dashboards are a pretty chart on top of fake numbers. StockVision is built the other way round: a real product shape with the unglamorous parts done properly.
 
-- **Honest data.** Quotes come from Finnhub and crypto from CoinGecko, cached on the server. If a provider is unavailable, the app falls back to simulated data and says so with a visible **Live data** / **Demo data** badge. It never passes demo numbers off as real ones.
+- **Honest data.** Quotes come from Finnhub and crypto from CoinGecko, cached on the server. If a provider is unavailable, the app falls back to saved or simulated data and says so with a visible **Live data** / **Demo data** badge. It never passes demo numbers off as real ones.
 - **Real accounts.** Email and password or Google sign-in, with httpOnly cookie sessions. Your watchlist and alerts follow you to any device.
 - **Alerts that find you.** Price alerts are evaluated on the server and delivered as browser push notifications, even when the tab is closed.
 - **Data that survives.** The database is hosted [Turso](https://turso.tech) (libSQL), so a redeploy never wipes users.
@@ -66,11 +66,14 @@ Most hobby dashboards are a pretty chart on top of fake numbers. StockVision is 
 | 🧮 | **Screener** | Filter by sector, market cap, P/E, dividend yield and daily movers. Sortable columns, and one-click add to watchlist. |
 | 🟩 | **Market heatmap** | Sector-grouped tiles sized by market cap and coloured by today's move, with a market-breadth summary. Click a tile to compare. |
 | 🔔 | **Price alerts** | "Above" or "below" targets, stored on your account. Checked on the server and delivered as in-app toasts and browser push notifications. |
-| ₿ | **Crypto** | Top 25 coins from CoinGecko with market cap, volume, 24h and 7d change, and sparklines. |
+| ₿ | **Crypto** | Top 25 coins from CoinGecko with market cap, volume, 24h and 7d change, and sparklines. If the server can't reach CoinGecko, the browser asks it directly, then shows the last saved prices with their time. |
 | ⭐ | **Watchlist & portfolio** | Holdings with cost basis and P&L. Your watchlist is synced to your account, with optimistic updates. |
 | 🔐 | **Google sign-in** | Firebase Authentication, verified on the server. An existing account with the same verified email is linked automatically. |
-| 📱 | **Responsive UI** | A dark, glassy interface with Framer Motion transitions that works from phone to desktop. |
-| 👤 | **Developer page** | About the author, the stack and links. |
+| 📱 | **Mobile app layout** | On phones: an app header, a bottom tab bar (Home, Markets, Compare, Watchlist, More) and a teal theme. Desktop keeps the sidebar layout. |
+| ⬇️ | **Installable** | Add it to your home screen with the **Install app** button. The app shell also opens when you are offline. |
+| 🔑 | **Forgot password** | Prove the email is yours with Google or a one-time email link, then set a new password. |
+| ♾️ | **Stays signed in** | 30-day sessions that renew on each visit, with patient retries while a sleeping server wakes up. |
+| 👤 | **About & Developer pages** | What the app does, who built it, the stack and links. |
 
 > **Good to know.** Price *history* charts are simulated, because Finnhub's candle endpoint is a paid feature. The **StockVision score** on the Compare page is a transparent, rule-based heuristic, not financial advice. The **Analytics** page shows illustrative sample metrics.
 
@@ -94,13 +97,27 @@ Most hobby dashboards are a pretty chart on top of fake numbers. StockVision is 
 
 ---
 
+## On your phone
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/screenshots/mobile-home.jpg" alt="Home screen on a phone" width="260" /><br /><sub><b>Home</b> with the bottom tab bar</sub></td>
+    <td width="33%" align="center"><img src="docs/screenshots/mobile-more.jpg" alt="More panel on a phone" width="260" /><br /><sub><b>More</b>: every other page, plus Install</sub></td>
+    <td width="33%" align="center"><img src="docs/screenshots/mobile-login.jpg" alt="Login on a phone" width="260" /><br /><sub><b>Sign in</b>, with forgot password</sub></td>
+  </tr>
+</table>
+
+**Install it:** open the [live app](https://live-stock-market-dashboard-app.vercel.app/) on your phone and tap **Install app**. On iPhone, use Safari's **Share → Add to Home Screen**.
+
+---
+
 ## Architecture
 
 ```mermaid
 flowchart LR
     subgraph Browser
         UI["React SPA<br/>(Vite, Tailwind, Recharts)"]
-        SW["Service worker<br/>(push)"]
+        SW["Service worker<br/>(push, offline shell)"]
     end
 
     subgraph Vercel
@@ -192,8 +209,9 @@ Everything beyond the basics is **optional**. When a feature's settings are miss
 | `FRONTEND_URL` | ✅ | Your frontend origin, used for the CORS allowlist. |
 | `FLASK_ENV` | | `production` enables secure cookies. |
 | `FINNHUB_API_KEY` | | Live quotes and fundamentals. Without it, the app shows demo data. |
+| `COINGECKO_API_KEY` | | Optional free Demo key for higher crypto rate limits. |
 | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` | | Hosted database. When unset, the API uses a local SQLite file (`DATABASE_URL`). |
-| `FIREBASE_PROJECT_ID` | | Enables Google sign-in (server-side token verification). |
+| `FIREBASE_PROJECT_ID` | | Enables Google sign-in and password reset (server-side token verification). |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | | Enables push notifications. Paste the service-account JSON on one line and treat it like a password. |
 | `CRON_SECRET` | | Shared secret for `/api/alerts/check`. |
 | `COOKIE_SAMESITE`, `RATELIMIT_STORAGE_URI` | | Advanced: cookie policy, and a Redis URI for rate limits across processes. |
@@ -204,7 +222,7 @@ All values are **public** Firebase web-app settings from *Project settings → Y
 
 | Variable | Purpose |
 |---|---|
-| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID` | Google sign-in |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID` | Google sign-in and password reset |
 | `VITE_FIREBASE_VAPID_KEY` | Web push (Cloud Messaging → Web Push certificates) |
 
 > Vite bakes `VITE_*` values in at build time, so redeploy after changing them. Never commit `.env` files or the Firebase service-account key.
@@ -216,7 +234,7 @@ All values are **public** Firebase web-app settings from *Project settings → Y
 1. **Database (Turso).** Create a database, then copy its URL and an auth token. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` on Render.
 2. **API (Render).** New web service from this repo, root `backend`. Build command `pip install -r requirements.txt`, start command `gunicorn app:app`. Add the backend variables above.
 3. **Frontend (Vercel).** Import the repo with root `frontend`. The included `vercel.json` rewrites `/api/*` to your Render service. Add the `VITE_FIREBASE_*` variables.
-4. **Google sign-in.** In Firebase, enable the Google provider and add your Vercel domain under *Authentication → Settings → Authorised domains*.
+4. **Google sign-in.** In Firebase, enable the Google provider and add your Vercel domain under *Authentication → Settings → Authorised domains*. For reset links by email, also enable **Email/Password → Email link (passwordless sign-in)**. Firebase's free plan limits how many of these emails can be sent each day.
 5. **Scheduled alert check.** Create a free [cron-job.org](https://cron-job.org) job, every 5 minutes: `POST https://<your-api>/api/alerts/check` with the header `X-Cron-Secret: <CRON_SECRET>`.
 
 ---
@@ -231,6 +249,7 @@ All routes live under `/api`. Sessions use httpOnly JWT cookies. State-changing 
 | Auth | `POST /auth/register` | – | Create an account |
 | | `POST /auth/login` | – | Log in with email and password |
 | | `POST /auth/google` | – | Exchange a Firebase ID token for a session |
+| | `POST /auth/reset-password` | – | Set a new password using a fresh, verified Firebase ID token |
 | | `GET /auth/config` | – | Which optional features are enabled |
 | | `GET`, `PUT /auth/me` | 🔒 | Read or update your profile |
 | | `POST /auth/change-password` | 🔒 | Change your password |
@@ -254,6 +273,7 @@ All routes live under `/api`. Sessions use httpOnly JWT cookies. State-changing 
 - **Passwords** are hashed with bcrypt. Plain text is never stored or logged.
 - **Sessions** are JWTs in **httpOnly** cookies with CSRF protection (`SameSite`, plus a double-submit token). Nothing sensitive lives in `localStorage`.
 - **Google sign-in** ID tokens are verified server-side for signature, audience and issuer before any session is issued. Google-only accounts get an unusable random password hash.
+- **Password reset** needs a verified email and a sign-in made within the last 15 minutes, and is rate limited.
 - **Rate limiting** with Flask-Limiter on authentication routes (login is limited to 5 attempts per minute, sign-up to 10 per hour).
 - **CORS** is restricted to an explicit origin allowlist, with credentials.
 - **Cron endpoint** uses a constant-time secret comparison and answers `404` on a wrong secret, so it doesn't advertise itself.
@@ -270,7 +290,7 @@ cd backend
 python -m unittest -v
 ```
 
-The suite covers Google sign-in (token verification, account linking), alerts and push, config, a database migration, and the Turso driver. The driver tests run against an in-process fake Turso server (`backend/tests/mock_turso.py`), so no network or account is needed. To run the entire suite through that fake server:
+The suite covers Google sign-in (token verification, account linking), password reset, long-lived sessions, crypto price fallback, alerts and push, config, a database migration, and the Turso driver. The driver tests run against an in-process fake Turso server (`backend/tests/mock_turso.py`), so no network or account is needed. To run the entire suite through that fake server:
 
 ```bash
 python tests/mock_turso.py 8099 tok &
@@ -289,15 +309,16 @@ TEST_DATABASE_URL="sqlite+libsqlhttp://127.0.0.1:8099/?scheme=http&auth_token=to
 │   ├── libsql_http.py      # pure-Python Turso driver + SQLAlchemy dialect
 │   ├── models/             # User, Holding, WatchlistItem, Alert, Notification, PushToken
 │   ├── routes/             # auth, stocks, crypto, watchlist, portfolio, alerts, push
-│   ├── services/firebase.py# ID-token verification and FCM push
+│   ├── services/firebase.py # ID-token verification and FCM push
 │   └── tests/
 ├── frontend/
-│   ├── public/             # favicon, firebase-messaging-sw.js
+│   ├── public/             # icons, web manifest, service worker (push + offline)
 │   ├── vercel.json         # /api rewrite to Render
 │   └── src/
 │       ├── pages/          # Dashboard, Compare, Screener, Heatmap, Alerts, Crypto, ...
-│       ├── components/     # CommandPalette, Sidebar, MarketTicker, GoogleButton, ui
-│       ├── hooks/          # useStockData (live quotes with demo fallback)
+│       ├── components/     # CommandPalette, Sidebar, MobileShell, MarketTicker, InstallButton, ui
+│       ├── hooks/          # useStockData (live quotes with demo fallback), useIsMobile
+│       ├── pwa/            # install prompt
 │       ├── context/        # AuthContext
 │       └── services/       # api (axios), firebase (lazy SDK)
 └── docs/screenshots/
@@ -312,6 +333,8 @@ TEST_DATABASE_URL="sqlite+libsqlhttp://127.0.0.1:8099/?scheme=http&auth_token=to
 - [x] Google sign-in and cross-device sync
 - [x] Server-side alerts with web push
 - [x] Hosted database that survives deploys
+- [x] Mobile app layout and installable app
+- [x] Forgot password
 - [ ] Real price history (needs a paid candles provider)
 - [ ] Earnings calendar
 - [ ] Technical indicators (RSI, MACD, Bollinger Bands)
